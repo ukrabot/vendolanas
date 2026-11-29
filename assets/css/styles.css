@@ -666,3 +666,4 @@ body.pk-modal-abierto { overflow: hidden; }
 @media (min-width: 1081px) and (max-width: 1365px) { .nav-acciones .btn-wsp span.txt { display: none; } .nav-acciones .btn-wsp { padding: 10px 12px; } }
 @media (max-width: 400px) { .nav-acciones { gap: 6px; } .nav-acciones .btn-sm { padding: 9px 10px; } .menu-toggle { width: 40px; } }
 @media (max-width: 360px) { .logo { font-size: 1.25rem; gap: 6px; } .logo img { width: 30px; height: 30px; } }
+@media (max-width: 360px) { .nav-acciones { gap: 4px; } .nav-acciones .btn-sm { padding: 8px 9px; } .menu-toggle { width: 38px; } }

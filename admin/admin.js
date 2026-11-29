@@ -37,7 +37,8 @@
     t.addEventListener('click', function () {
       document.querySelectorAll('.adm-tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
       document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-tab'); });
-      if (t.getAttribute('data-tab') === 'packs') cargarPacks(); else cargarVentas();
+      var tab = t.getAttribute('data-tab');
+      if (tab === 'packs') cargarPacks(); else if (tab === 'instagram') cargarInstagram(); else cargarVentas();
     });
   });
 
@@ -135,6 +136,25 @@
     api('ajustes', { method: 'PUT', body: JSON.stringify({ popup_activo: $('#aj-activo').checked, popup_segundos: seg }) })
       .then(function (a) {
         msg(m, a.popup_activo ? 'Guardado. El mensaje aparecerá a los ' + a.popup_segundos + ' segundos de lectura (puede tardar hasta 1 minuto en aplicarse).' : 'Guardado. El mensaje emergente quedó desactivado.', 'ok');
+      })
+      .catch(function (e) { msg(m, e.message, 'err'); });
+  });
+
+  function cargarInstagram() {
+    return api('ajustes').then(function (a) {
+      $('#ig-activo').checked = a.ig_activo;
+      $('#ig-seg').value = a.ig_segundos;
+      $('#ig-dias').value = a.ig_dias;
+    }).catch(function (e) { msg($('#adm-msg-ig'), e.message, 'err'); });
+  }
+  $('#ig-guardar').addEventListener('click', function () {
+    var m = $('#adm-msg-ig');
+    var seg = Number($('#ig-seg').value), dias = Number($('#ig-dias').value);
+    if (!(seg >= 5 && seg <= 600)) { msg(m, 'El tiempo debe estar entre 5 y 600 segundos.', 'err'); return; }
+    if (!(dias >= 0 && dias <= 90) || Math.round(dias) !== dias) { msg(m, 'Los días deben ser un número entero entre 0 y 90.', 'err'); return; }
+    api('ajustes', { method: 'PUT', body: JSON.stringify({ ig_activo: $('#ig-activo').checked, ig_segundos: seg, ig_dias: dias }) })
+      .then(function (a) {
+        msg(m, a.ig_activo ? 'Guardado. El mensaje aparecerá a los ' + a.ig_segundos + ' segundos en la portada y los productos (puede tardar hasta 1 minuto en aplicarse).' : 'Guardado. El mensaje de Instagram quedó desactivado.', 'ok');
       })
       .catch(function (e) { msg(m, e.message, 'err'); });
   });

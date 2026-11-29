@@ -76,6 +76,26 @@
             <div class="adm-tabs" role="tablist">
                 <button type="button" class="adm-tab" role="tab" aria-selected="true" data-tab="ventas">Ventas</button>
                 <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="packs">Packs</button>
+                <button type="button" class="adm-tab" role="tab" aria-selected="false" data-tab="instagram">Instagram</button>
+            </div>
+
+            <div data-panel="instagram" hidden>
+                <section class="pk-panel adm-ajustes" aria-labelledby="ig-titulo">
+                    <h2 id="ig-titulo" style="font-size:1.2rem;margin-bottom:6px">Mensaje «Síguenos en Instagram»</h2>
+                    <p style="font-size:.9rem;margin:0 0 12px">Aparece en medio de la pantalla en la portada y en las fichas de productos físicos (lanas, hilos, trapillo y accesorios), nunca en el blog ni en los packs. Solo cuenta el tiempo con la página a la vista y se muestra una vez por visita. Si la persona lo cierra o entra a Instagram, no se le vuelve a mostrar durante los días que elijas.</p>
+                    <div class="adm-aj-fila">
+                        <label class="adm-aj-check"><input type="checkbox" id="ig-activo"> Mostrar el mensaje</label>
+                        <label for="ig-seg">Mostrar después de</label>
+                        <input type="number" id="ig-seg" class="adm-input" min="5" max="600" step="1" style="width:100px"> <span>segundos</span>
+                    </div>
+                    <div class="adm-aj-fila" style="margin-top:12px">
+                        <label for="ig-dias">No repetir durante</label>
+                        <input type="number" id="ig-dias" class="adm-input" min="0" max="90" step="1" style="width:100px"> <span>días (0 = puede volver a salir en la próxima visita)</span>
+                        <button type="button" class="btn btn-sm" id="ig-guardar">Guardar</button>
+                    </div>
+                    <p class="adm-msg" id="adm-msg-ig" role="status"></p>
+                    <p style="font-size:.85rem;margin:12px 0 0">El botón «Síguenos» de la portada, junto al de WhatsApp, siempre está visible y lleva a <a href="https://www.instagram.com/vendolanas/" target="_blank" rel="noopener noreferrer">instagram.com/vendolanas</a>.</p>
+                </section>
             </div>
 
             <div data-panel="ventas">
@@ -111,7 +131,7 @@
             <div data-panel="packs" hidden>
                 <section class="pk-panel adm-ajustes" aria-labelledby="aj-titulo">
                     <h2 id="aj-titulo" style="font-size:1.2rem;margin-bottom:6px">Mensaje emergente en los artículos</h2>
-                    <p style="font-size:.9rem;margin:0 0 12px">En los artículos que tienen pack (aros y cortinas), aparece un mensaje para comprar el pack de ese artículo después del tiempo de lectura que elijas. Solo cuenta el tiempo con la página a la vista. Si la persona lo cierra, no se le vuelve a mostrar ese pack por 3 días.</p>
+                    <p style="font-size:.9rem;margin:0 0 12px">En los artículos que tienen pack (aros, cortinas, cuánta lana, caminos de mesa, chales y canastas), aparece un mensaje para comprar el pack de ese artículo después del tiempo de lectura que elijas. Solo cuenta el tiempo con la página a la vista. Si la persona lo cierra, no se le vuelve a mostrar ese pack por 3 días.</p>
                     <div class="adm-aj-fila">
                         <label class="adm-aj-check"><input type="checkbox" id="aj-activo"> Mostrar el mensaje</label>
                         <label for="aj-seg">Mostrar después de</label>

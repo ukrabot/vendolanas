@@ -26,7 +26,8 @@ const DIAS_VIGENCIA = 60;
 const SESION_HORAS = 12;
 
 // Ajustes editables desde el panel (mensaje emergente de los artículos).
-const AJUSTES_INICIALES = { popup_activo: 1, popup_segundos: 20 };
+// popup_*: mensaje de packs en los artículos. ig_*: mensaje "Síguenos en Instagram" en la portada y las fichas de producto.
+const AJUSTES_INICIALES = { popup_activo: 1, popup_segundos: 20, ig_activo: 1, ig_segundos: 20, ig_dias: 7 };
 
 // Packs iniciales. El panel admin puede cambiar título, precio y estado.
 const PACKS_INICIALES = [
@@ -411,23 +412,37 @@ async function leerAjustes(env) {
   const { results } = await env.DB.prepare('SELECT clave, valor FROM ajustes').all();
   const a = { ...AJUSTES_INICIALES };
   for (const r of results) a[r.clave] = Number(r.valor);
-  return { popup_activo: !!a.popup_activo, popup_segundos: a.popup_segundos };
+  return {
+    popup_activo: !!a.popup_activo, popup_segundos: a.popup_segundos,
+    ig_activo: !!a.ig_activo, ig_segundos: a.ig_segundos, ig_dias: a.ig_dias,
+  };
 }
 
 async function apiConfig(env) {
-  // Se cachea 1 minuto: un cambio en el panel se nota en los artículos en menos de un minuto.
+  // Se cachea 1 minuto: un cambio en el panel se nota en el sitio en menos de un minuto.
   return json(await leerAjustes(env), 200, { 'Cache-Control': 'public, max-age=60' });
 }
 
 async function apiAdminGuardarAjustes(request, env) {
   const b = await leerJSON(request);
   if (!b) return error('Solicitud inválida.');
-  const seg = Math.round(Number(b.popup_segundos));
-  if (!Number.isFinite(seg) || seg < 5 || seg > 600) return error('El tiempo debe estar entre 5 y 600 segundos.');
-  await env.DB.batch([
-    env.DB.prepare('INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)').bind('popup_segundos', String(seg)),
-    env.DB.prepare('INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)').bind('popup_activo', b.popup_activo ? '1' : '0'),
-  ]);
+  // Cada sección del panel guarda solo sus propios ajustes.
+  const cambios = [];
+  if ('popup_segundos' in b || 'popup_activo' in b) {
+    const seg = Math.round(Number(b.popup_segundos));
+    if (!Number.isFinite(seg) || seg < 5 || seg > 600) return error('El tiempo debe estar entre 5 y 600 segundos.');
+    cambios.push(['popup_segundos', seg], ['popup_activo', b.popup_activo ? 1 : 0]);
+  }
+  if ('ig_segundos' in b || 'ig_activo' in b || 'ig_dias' in b) {
+    const seg = Math.round(Number(b.ig_segundos));
+    const dias = Math.round(Number(b.ig_dias));
+    if (!Number.isFinite(seg) || seg < 5 || seg > 600) return error('El tiempo debe estar entre 5 y 600 segundos.');
+    if (!Number.isFinite(dias) || dias < 0 || dias > 90) return error('Los días deben estar entre 0 y 90.');
+    cambios.push(['ig_segundos', seg], ['ig_dias', dias], ['ig_activo', b.ig_activo ? 1 : 0]);
+  }
+  if (!cambios.length) return error('No hay ajustes para guardar.');
+  await env.DB.batch(cambios.map(([k, v]) =>
+    env.DB.prepare('INSERT OR REPLACE INTO ajustes (clave, valor) VALUES (?, ?)').bind(k, String(v))));
   return json(await leerAjustes(env));
 }
 

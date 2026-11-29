@@ -56,6 +56,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"></noscript>
 
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preload" as="image" href="ig/hero.webp" fetchpriority="high">
 
     <!-- Datos estructurados Schema.org -->
     <script type="application/ld+json">
@@ -635,7 +636,7 @@
                 <li><a href="revesderecho.html">Revesderecho</a></li>
                 <li><a href="blog/index.html">Blog</a></li>
                 <li><a href="index.html#nosotros">Nosotros</a></li>
-                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="videos.html">Videos</a></li>
             </ul>
             <div class="nav-acciones">
                 <a href="https://wa.me/56928133801?text=Hola%20VendoLanas%2C%20quisiera%20consultar%20por%20sus%20lanas%20e%20hilos." class="btn btn-wsp btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp al +56 9 2813 3801">
@@ -669,7 +670,10 @@
                     </div>
                 </div>
                 <div class="hero-collage">
-                    <a href="producto/cono-de-algodon-crudo.html" tabindex="-1" aria-hidden="true"><img src="assets/img/productos/cono-de-algodon-crudo.webp" alt="Cono de algodón crudo Reginella 100% algodón de 500 g" width="800" height="800" fetchpriority="high" decoding="async"></a>
+                    <a class="hero-video" href="videos.html" aria-label="Ver los videos de VendoLanas">
+                        <video muted loop playsinline preload="none" poster="ig/hero.webp" data-src="ig/hero.mp4" width="540" height="960" aria-hidden="true"></video>
+                        <span class="hero-video-tag"><svg class="icono" aria-hidden="true"><use href="#i-ig"/></svg>Ver videos</span>
+                    </a>
                     <a href="producto/lana-chenille-rojo.html" tabindex="-1" aria-hidden="true"><img src="assets/img/productos/lana-chenille-rojo-400.webp" alt="Ovillo de lana chenille Ukryl Happy Soft color rojo" width="400" height="400" decoding="async"></a>
                     <a href="producto/hilo-algodon-verde-botella.html" tabindex="-1" aria-hidden="true"><img src="assets/img/productos/hilo-algodon-verde-botella-400.webp" alt="Ovillo de hilo de algodón Ukryl Cotton Premium color verde botella" width="400" height="400" decoding="async"></a>
                 </div>

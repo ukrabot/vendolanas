@@ -34,6 +34,11 @@
     </image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/videos.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/packs/</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>

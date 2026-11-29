@@ -82,6 +82,29 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
-  else iniciar();
+  // Video de la portada: se carga después de la página, sin sonido y en bucle, y se pausa fuera de pantalla.
+  function videoPortada() {
+    var v = document.querySelector('.hero-video video[data-src]');
+    if (!v) return;
+    var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ahorro = navigator.connection && navigator.connection.saveData;
+    if (reducir || ahorro) return;
+    function reproducir() { var p = v.play(); if (p && p.catch) p.catch(function () { /* el navegador no permitió reproducir */ }); }
+    function cargar() {
+      v.src = v.getAttribute('data-src');
+      v.removeAttribute('data-src');
+      reproducir();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) reproducir(); else v.pause(); });
+        }).observe(v);
+      }
+    }
+    if (document.readyState === 'complete') setTimeout(cargar, 300);
+    else window.addEventListener('load', function () { setTimeout(cargar, 300); });
+  }
+
+  function arrancar() { iniciar(); videoPortada(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);
+  else arrancar();
 })();

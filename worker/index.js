@@ -23,6 +23,12 @@ const MAX_DESCARGAS = 15;
 const TROZO_BYTES = 500000;           // tamaño de cada parte del PDF en D1
 const MAX_ARCHIVO_BYTES = 20000000;   // 20 MB por pack
 const DIAS_VIGENCIA = 60;
+// Videos de Instagram (portada y /videos.html). Se cargan con un token de sincronización:
+// en el repositorio solo está su SHA-256, nunca el token.
+const IG_SYNC_HASH = 'ab9362effdb0885fbe7e6cdedf0eb4bea01cc75bcd238dd8102d97b3446d76d1';
+const IG_MAX_VIDEOS = 12;
+const IG_ARCHIVOS = { 'hero.mp4': 'video/mp4', 'hero.webp': 'image/webp' };
+const IG_MAX_ARCHIVO = 8000000;
 const SESION_HORAS = 12;
 
 // Ajustes editables desde el panel (mensaje emergente de los artículos).
@@ -185,6 +191,11 @@ async function prepararDB(env) {
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_pedidos_creado ON pedidos (creado)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS intentos_login (ip TEXT NOT NULL, ts INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)'),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS ig_videos (
+      shortcode TEXT PRIMARY KEY, permalink TEXT NOT NULL, caption TEXT, fecha TEXT, orden INTEGER NOT NULL, thumb BLOB)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS ig_archivos (
+      nombre TEXT NOT NULL, parte INTEGER NOT NULL, datos BLOB NOT NULL, PRIMARY KEY (nombre, parte))`),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_meta (clave TEXT PRIMARY KEY, valor TEXT NOT NULL)'),
     ...Object.entries(AJUSTES_INICIALES).map(([k, v]) =>
       env.DB.prepare('INSERT OR IGNORE INTO ajustes (clave, valor) VALUES (?, ?)').bind(k, String(v))),
     ...PACKS_INICIALES.map((p) =>
@@ -816,6 +827,132 @@ async function rutaAdmin(request, env, ctx, partes) {
 // ---------------------------------------------------------------------------
 // Entrada
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Videos de Instagram
+// ---------------------------------------------------------------------------
+async function igAutorizado(request) {
+  const m = /^Bearer\s+(\S+)$/.exec(request.headers.get('Authorization') || '');
+  if (!m) return false;
+  const hex = [...(await sha256(m[1]))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return igualesSeguro(hex, IG_SYNC_HASH);
+}
+
+function b64aBytes(b64) {
+  const bin = atob(String(b64 || ''));
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+let igCacheArchivos = {}; // archivos armados en memoria del isolate: { nombre: { version, bytes } }
+
+async function igMeta(env) {
+  const { results } = await env.DB.prepare('SELECT clave, valor FROM ig_meta').all();
+  return Object.fromEntries(results.map((r) => [r.clave, r.valor]));
+}
+
+async function apiSyncVideos(request, env) {
+  const b = await leerJSON(request);
+  if (!b || !Array.isArray(b.videos) || !b.videos.length || b.videos.length > IG_MAX_VIDEOS) return error('Lista de videos inválida.');
+  const filas = [];
+  for (const [i, v] of b.videos.entries()) {
+    if (!/^[A-Za-z0-9_-]{5,20}$/.test(v.shortcode || '')) return error('Código de video inválido.');
+    if (!/^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9_-]+\/?$/.test(v.permalink || '')) return error('Enlace inválido.');
+    const thumb = b64aBytes(v.thumb);
+    if (thumb.length < 500 || thumb.length > 300000) return error('Miniatura inválida.');
+    filas.push(env.DB.prepare('INSERT INTO ig_videos (shortcode, permalink, caption, fecha, orden, thumb) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(v.shortcode, v.permalink, String(v.caption || '').slice(0, 600), String(v.timestamp || '').slice(0, 30), i, thumb));
+  }
+  await env.DB.batch([env.DB.prepare('DELETE FROM ig_videos'), ...filas,
+    env.DB.prepare('INSERT OR REPLACE INTO ig_meta (clave, valor) VALUES (?, ?)').bind('videos_actualizado', ahoraISO())]);
+  return json({ ok: true, videos: filas.length });
+}
+
+async function apiSyncArchivo(request, env, nombre, url) {
+  if (!IG_ARCHIVOS[nombre]) return error('Archivo no permitido.');
+  const parte = Number(url.searchParams.get('parte'));
+  if (!Number.isInteger(parte) || parte < 0 || parte > 30) return error('Parte inválida.');
+  const datos = new Uint8Array(await request.arrayBuffer());
+  if (!datos.length || datos.length > TROZO_BYTES) return error('Tamaño de parte inválido.');
+  const ops = [];
+  if (parte === 0) ops.push(env.DB.prepare('DELETE FROM ig_archivos WHERE nombre = ?').bind(nombre));
+  ops.push(env.DB.prepare('INSERT OR REPLACE INTO ig_archivos (nombre, parte, datos) VALUES (?, ?, ?)').bind(nombre, parte, datos));
+  await env.DB.batch(ops);
+  return json({ ok: true, parte, bytes: datos.length });
+}
+
+async function apiSyncHero(request, env) {
+  const b = await leerJSON(request);
+  if (!b || !/^[A-Za-z0-9_-]{5,20}$/.test(b.shortcode || '')) return error('Código inválido.');
+  if (!/^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9_-]+\/?$/.test(b.permalink || '')) return error('Enlace inválido.');
+  const tam = {};
+  for (const n of Object.keys(IG_ARCHIVOS)) {
+    const r = await env.DB.prepare('SELECT COALESCE(SUM(LENGTH(datos)), 0) AS bytes FROM ig_archivos WHERE nombre = ?').bind(n).first();
+    tam[n] = r.bytes;
+    if (!r.bytes || r.bytes > IG_MAX_ARCHIVO || (b.bytes && b.bytes[n] && b.bytes[n] !== r.bytes)) return error(`El archivo ${n} está incompleto.`);
+  }
+  const version = aleatorioHex(4);
+  await env.DB.batch([
+    ['hero_shortcode', b.shortcode], ['hero_permalink', b.permalink], ['hero_version', version],
+    ['hero_mp4_bytes', String(tam['hero.mp4'])], ['hero_webp_bytes', String(tam['hero.webp'])],
+  ].map(([k, v]) => env.DB.prepare('INSERT OR REPLACE INTO ig_meta (clave, valor) VALUES (?, ?)').bind(k, v)));
+  igCacheArchivos = {};
+  return json({ ok: true, version, bytes: tam });
+}
+
+async function igArchivo(env, nombre, version) {
+  const c = igCacheArchivos[nombre];
+  if (c && c.version === version) return c.bytes;
+  const { results } = await env.DB.prepare('SELECT datos FROM ig_archivos WHERE nombre = ? ORDER BY parte').bind(nombre).all();
+  if (!results.length) return null;
+  const partes = results.map((r) => new Uint8Array(r.datos));
+  const bytes = new Uint8Array(partes.reduce((s, p) => s + p.length, 0));
+  let pos = 0;
+  for (const p of partes) { bytes.set(p, pos); pos += p.length; }
+  igCacheArchivos[nombre] = { version, bytes };
+  return bytes;
+}
+
+// Rutas públicas /ig/*: videos.json, thumb/<código>.webp, hero.webp y hero.mp4 (con soporte de Range para Safari).
+async function rutaIg(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return error('Método no permitido.', 405);
+  const url = new URL(request.url);
+  const ruta = url.pathname.replace(/^\/ig\//, '');
+  if (ruta === 'videos.json') {
+    const { results } = await env.DB.prepare('SELECT shortcode, permalink, caption, fecha FROM ig_videos ORDER BY orden').all();
+    const meta = await igMeta(env);
+    return json({
+      videos: results.map((v) => ({ ...v, thumb: `/ig/thumb/${v.shortcode}.webp` })),
+      hero: meta.hero_shortcode ? { shortcode: meta.hero_shortcode, permalink: meta.hero_permalink,
+        poster: `/ig/hero.webp?v=${meta.hero_version}`, video: `/ig/hero.mp4?v=${meta.hero_version}` } : null,
+    }, 200, { 'Cache-Control': 'public, max-age=300' });
+  }
+  let m = /^thumb\/([A-Za-z0-9_-]{5,20})\.webp$/.exec(ruta);
+  if (m) {
+    const r = await env.DB.prepare('SELECT thumb FROM ig_videos WHERE shortcode = ?').bind(m[1]).first();
+    if (!r || !r.thumb) return error('No encontrado.', 404);
+    return new Response(new Uint8Array(r.thumb), { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
+  }
+  if (IG_ARCHIVOS[ruta]) {
+    const meta = await igMeta(env);
+    if (!meta.hero_version) return error('No encontrado.', 404);
+    const bytes = await igArchivo(env, ruta, meta.hero_version);
+    if (!bytes) return error('No encontrado.', 404);
+    const base = { 'Content-Type': IG_ARCHIVOS[ruta], 'Cache-Control': 'public, max-age=86400', 'Accept-Ranges': 'bytes', ETag: `"${meta.hero_version}"` };
+    const rango = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+    if (rango && (rango[1] || rango[2])) {
+      let ini, fin;
+      if (rango[1]) { ini = Number(rango[1]); fin = rango[2] ? Math.min(Number(rango[2]), bytes.length - 1) : bytes.length - 1; }
+      else { ini = Math.max(0, bytes.length - Number(rango[2])); fin = bytes.length - 1; }
+      if (ini > fin || ini >= bytes.length) return new Response(null, { status: 416, headers: { ...base, 'Content-Range': `bytes */${bytes.length}` } });
+      const trozo = bytes.slice(ini, fin + 1);
+      return new Response(request.method === 'HEAD' ? null : trozo, { status: 206, headers: { ...base, 'Content-Range': `bytes ${ini}-${fin}/${bytes.length}`, 'Content-Length': String(trozo.length) } });
+    }
+    return new Response(request.method === 'HEAD' ? null : bytes, { headers: { ...base, 'Content-Length': String(bytes.length) } });
+  }
+  return error('No encontrado.', 404);
+}
+
 async function rutaApi(request, env, ctx) {
   const url = new URL(request.url);
   const partes = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
@@ -849,6 +986,13 @@ async function rutaApi(request, env, ctx) {
       break;
     case 'admin':
       return rutaAdmin(request, env, ctx, partes.slice(1));
+    case 'sync':
+      if (partes[1] !== 'instagram') break;
+      if (!(await igAutorizado(request))) return error('No autorizado.', 401);
+      if (partes[2] === 'videos' && m === 'POST') return apiSyncVideos(request, env);
+      if (partes[2] === 'archivo' && partes[3] && m === 'PUT') return apiSyncArchivo(request, env, partes[3], url);
+      if (partes[2] === 'hero' && m === 'POST') return apiSyncHero(request, env);
+      break;
   }
   return error('Ruta no encontrada.', 404);
 }
@@ -862,6 +1006,16 @@ export default {
       } catch (e) {
         console.log('error api', e.stack || e.message);
         return error('Ocurrió un error inesperado. Inténtalo de nuevo.', 500);
+      }
+    }
+    if (pathname.startsWith('/ig/')) {
+      try {
+        if (!env.DB) return error('Falta la base de datos D1 (binding DB).', 503);
+        await prepararDB(env);
+        return await rutaIg(request, env);
+      } catch (e) {
+        console.log('error ig', e.stack || e.message);
+        return error('Ocurrió un error inesperado.', 500);
       }
     }
     return env.ASSETS.fetch(request);

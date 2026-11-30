@@ -40,7 +40,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/packs/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-aros-a-crochet.webp</image:loc></image:image>
   </url>
@@ -79,6 +79,12 @@
     <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-canastas-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-tapetes-a-crochet.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-tapetes-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/</loc>
@@ -1726,7 +1732,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-tapete-a-crochet.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-tapete-a-crochet.webp</image:loc></image:image>
   </url>

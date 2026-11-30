@@ -85,6 +85,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-canastas-a-crochet.pdf',
     pagina: '/packs/pack-canastas-a-crochet.html',
   },
+  {
+    slug: 'pack-tapetes-a-crochet',
+    titulo: 'Pack digital: Tapetes a crochet',
+    descripcion: '7 diseños de tapetes con los puntos de cada vuelta (liso, malla y rayos, ovalado, posavasos, granny, trapillo y navideño), hilo y costo por tamaño. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-tapetes-a-crochet.pdf',
+    pagina: '/packs/pack-tapetes-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -16,7 +16,8 @@
     'pack-faldas-a-crochet': { slug: 'pack-faldas-a-crochet', titulo: 'Pack digital: Faldas a crochet', precio: 3990, pagina: '/packs/pack-faldas-a-crochet.html' },
     'pack-chalecos-a-crochet': { slug: 'pack-chalecos-a-crochet', titulo: 'Pack digital: Chalecos a crochet', precio: 3990, pagina: '/packs/pack-chalecos-a-crochet.html' },
     'pack-cojines-a-crochet': { slug: 'pack-cojines-a-crochet', titulo: 'Pack digital: Fundas de cojín a crochet', precio: 3990, pagina: '/packs/pack-cojines-a-crochet.html' },
-    'pack-flores-a-crochet': { slug: 'pack-flores-a-crochet', titulo: 'Pack digital: Flores a crochet', precio: 3990, pagina: '/packs/pack-flores-a-crochet.html' }
+    'pack-flores-a-crochet': { slug: 'pack-flores-a-crochet', titulo: 'Pack digital: Flores a crochet', precio: 3990, pagina: '/packs/pack-flores-a-crochet.html' },
+    'pack-crop-tops-a-crochet': { slug: 'pack-crop-tops-a-crochet', titulo: 'Pack digital: Crop tops a crochet', precio: 3990, pagina: '/packs/pack-crop-tops-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

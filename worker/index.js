@@ -141,6 +141,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-flores-a-crochet.pdf',
     pagina: '/packs/pack-flores-a-crochet.html',
   },
+  {
+    slug: 'pack-crop-tops-a-crochet',
+    titulo: 'Pack digital: Crop tops a crochet',
+    descripcion: '7 diseños de crop tops en tallas S a XXL con los puntos contados (clásico de tirantes, bralette, granny, manga corta, strapless, anudado y halter), forro, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-crop-tops-a-crochet.pdf',
+    pagina: '/packs/pack-crop-tops-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -109,6 +109,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-zapatitos-de-bebe-a-crochet.pdf',
     pagina: '/packs/pack-zapatitos-de-bebe-a-crochet.html',
   },
+  {
+    slug: 'pack-faldas-a-crochet',
+    titulo: 'Pack digital: Faldas a crochet',
+    descripcion: '7 diseños de faldas en tallas S a XXL con los puntos contados (evasé, recta con elástico, pareo, abanicos, granny, con volantes y de niña), hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-faldas-a-crochet.pdf',
+    pagina: '/packs/pack-faldas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -133,6 +133,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-cojines-a-crochet.pdf',
     pagina: '/packs/pack-cojines-a-crochet.html',
   },
+  {
+    slug: 'pack-flores-a-crochet',
+    titulo: 'Pack digital: Flores a crochet',
+    descripcion: '10 flores punto por punto (margarita, rosas, girasol, amapola, clavel, flor de Pascua, tulipán, lavanda y más), hojas, tallos, cómo endurecerlas y 8 proyectos. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-flores-a-crochet.pdf',
+    pagina: '/packs/pack-flores-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

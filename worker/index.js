@@ -117,6 +117,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-faldas-a-crochet.pdf',
     pagina: '/packs/pack-faldas-a-crochet.html',
   },
+  {
+    slug: 'pack-chalecos-a-crochet',
+    titulo: 'Pack digital: Chalecos a crochet',
+    descripcion: '7 diseños de chalecos en tallas S a XXL con los puntos contados (abierto, escote V, granny, largo con bolsillos, boho, corto con botones y de niños), hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-chalecos-a-crochet.pdf',
+    pagina: '/packs/pack-chalecos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

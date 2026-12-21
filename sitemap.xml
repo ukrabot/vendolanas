@@ -105,6 +105,12 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-faldas-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-chalecos-a-crochet.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-chalecos-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.7</priority>
@@ -1066,7 +1072,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-chaleco-a-crochet.html</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-chaleco-a-crochet.webp</image:loc>

@@ -13,7 +13,8 @@
     'pack-tapetes-a-crochet': { slug: 'pack-tapetes-a-crochet', titulo: 'Pack digital: Tapetes a crochet', precio: 3990, pagina: '/packs/pack-tapetes-a-crochet.html' },
     'pack-monederos-a-crochet': { slug: 'pack-monederos-a-crochet', titulo: 'Pack digital: Monederos a crochet', precio: 3990, pagina: '/packs/pack-monederos-a-crochet.html' },
     'pack-zapatitos-de-bebe-a-crochet': { slug: 'pack-zapatitos-de-bebe-a-crochet', titulo: 'Pack digital: Zapatitos de bebé a crochet', precio: 3990, pagina: '/packs/pack-zapatitos-de-bebe-a-crochet.html' },
-    'pack-faldas-a-crochet': { slug: 'pack-faldas-a-crochet', titulo: 'Pack digital: Faldas a crochet', precio: 3990, pagina: '/packs/pack-faldas-a-crochet.html' }
+    'pack-faldas-a-crochet': { slug: 'pack-faldas-a-crochet', titulo: 'Pack digital: Faldas a crochet', precio: 3990, pagina: '/packs/pack-faldas-a-crochet.html' },
+    'pack-chalecos-a-crochet': { slug: 'pack-chalecos-a-crochet', titulo: 'Pack digital: Chalecos a crochet', precio: 3990, pagina: '/packs/pack-chalecos-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

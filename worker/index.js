@@ -101,6 +101,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-monederos-a-crochet.pdf',
     pagina: '/packs/pack-monederos-a-crochet.html',
   },
+  {
+    slug: 'pack-zapatitos-de-bebe-a-crochet',
+    titulo: 'Pack digital: Zapatitos de bebé a crochet',
+    descripcion: '7 diseños de zapatitos en 5 tallas con los puntos contados (clásico, merceditas, botita, zapatilla, sandalia, conejito y escarpín) y un gorrito a juego. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-zapatitos-de-bebe-a-crochet.pdf',
+    pagina: '/packs/pack-zapatitos-de-bebe-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

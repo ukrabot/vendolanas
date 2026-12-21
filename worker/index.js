@@ -149,6 +149,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-crop-tops-a-crochet.pdf',
     pagina: '/packs/pack-crop-tops-a-crochet.html',
   },
+  {
+    slug: 'pack-cuellos-a-crochet',
+    titulo: 'Pack digital: Cuellos a crochet',
+    descripcion: '7 diseños de cuellos de niño a talla XL con los puntos contados (clásico, canalé, infinito calado, canasta, con botones, capelina y bandana), lana y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-cuellos-a-crochet.pdf',
+    pagina: '/packs/pack-cuellos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

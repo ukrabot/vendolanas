@@ -125,6 +125,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-chalecos-a-crochet.pdf',
     pagina: '/packs/pack-chalecos-a-crochet.html',
   },
+  {
+    slug: 'pack-cojines-a-crochet',
+    titulo: 'Pack digital: Fundas de cojín a crochet',
+    descripcion: '7 diseños de fundas de cojín en 4 medidas con los puntos contados (lisa, a rayas, granny gigante, de cuadritos, canasto, redonda y de lunares), cierres, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-cojines-a-crochet.pdf',
+    pagina: '/packs/pack-cojines-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

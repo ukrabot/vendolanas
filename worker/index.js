@@ -93,6 +93,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-tapetes-a-crochet.pdf',
     pagina: '/packs/pack-tapetes-a-crochet.html',
   },
+  {
+    slug: 'pack-monederos-a-crochet',
+    titulo: 'Pack digital: Monederos a crochet',
+    descripcion: '8 diseños de monederos con los puntos contados (clásico, redondo, sandía, llavero, con boquilla, tarjetero, para celular y de trapillo), cierres, forro y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-monederos-a-crochet.pdf',
+    pagina: '/packs/pack-monederos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

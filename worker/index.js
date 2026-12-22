@@ -269,6 +269,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-sueteres-a-crochet.pdf',
     pagina: '/packs/pack-sueteres-a-crochet.html',
   },
+  {
+    slug: 'pack-calcetines-a-crochet',
+    titulo: 'Pack digital: Calcetines a crochet',
+    descripcion: '7 pares de calcetines a crochet del 35 al 44 y para niños (básicos, a rayas, soquetes, de casa, hasta la rodilla, infantiles y tubo), con tres talones, zurcido, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-calcetines-a-crochet.pdf',
+    pagina: '/packs/pack-calcetines-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

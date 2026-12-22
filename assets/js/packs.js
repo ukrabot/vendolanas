@@ -32,7 +32,8 @@
     'pack-amigurumis-a-crochet': { slug: 'pack-amigurumis-a-crochet', titulo: 'Pack digital: Amigurumis a crochet', precio: 3990, pagina: '/packs/pack-amigurumis-a-crochet.html' },
     'pack-guia-de-lanas-e-hilos': { slug: 'pack-guia-de-lanas-e-hilos', titulo: 'Pack digital: Guía de lanas e hilos', precio: 3990, pagina: '/packs/pack-guia-de-lanas-e-hilos.html' },
     'pack-ponchos-a-crochet': { slug: 'pack-ponchos-a-crochet', titulo: 'Pack digital: Ponchos a crochet', precio: 3990, pagina: '/packs/pack-ponchos-a-crochet.html' },
-    'pack-sueteres-a-crochet': { slug: 'pack-sueteres-a-crochet', titulo: 'Pack digital: Suéteres a crochet', precio: 3990, pagina: '/packs/pack-sueteres-a-crochet.html' }
+    'pack-sueteres-a-crochet': { slug: 'pack-sueteres-a-crochet', titulo: 'Pack digital: Suéteres a crochet', precio: 3990, pagina: '/packs/pack-sueteres-a-crochet.html' },
+    'pack-calcetines-a-crochet': { slug: 'pack-calcetines-a-crochet', titulo: 'Pack digital: Calcetines a crochet', precio: 3990, pagina: '/packs/pack-calcetines-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

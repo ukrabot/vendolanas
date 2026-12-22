@@ -173,6 +173,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-llaveros-a-crochet.pdf',
     pagina: '/packs/pack-llaveros-a-crochet.html',
   },
+  {
+    slug: 'pack-agujas-y-ganchillos',
+    titulo: 'Pack digital: Agujas y ganchillos',
+    descripcion: 'Qué medida usar con cada hilo y en 24 proyectos, equivalencias de EE. UU. y Reino Unido, corrección de la muestra, y medidor y plantilla en tamaño real para imprimir. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-agujas-y-ganchillos.pdf',
+    pagina: '/packs/pack-agujas-y-ganchillos.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

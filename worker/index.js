@@ -261,6 +261,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-ponchos-a-crochet.pdf',
     pagina: '/packs/pack-ponchos-a-crochet.html',
   },
+  {
+    slug: 'pack-sueteres-a-crochet',
+    titulo: 'Pack digital: Suéteres a crochet',
+    descripcion: '7 suéteres a crochet de la S a la XXL y para niños (básico, express, clásico, escote V a rayas, raglán, calado e infantil), con mangas, armado, cuellos, lana y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-sueteres-a-crochet.pdf',
+    pagina: '/packs/pack-sueteres-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -38,7 +38,8 @@
     'pack-vestidos-a-crochet': { slug: 'pack-vestidos-a-crochet', titulo: 'Pack digital: Vestidos a crochet', precio: 3990, pagina: '/packs/pack-vestidos-a-crochet.html' },
     'pack-tops-a-crochet': { slug: 'pack-tops-a-crochet', titulo: 'Pack digital: Tops a crochet', precio: 3990, pagina: '/packs/pack-tops-a-crochet.html' },
     'pack-bikinis-a-crochet': { slug: 'pack-bikinis-a-crochet', titulo: 'Pack digital: Bikinis a crochet', precio: 3990, pagina: '/packs/pack-bikinis-a-crochet.html' },
-    'pack-guantes-a-crochet': { slug: 'pack-guantes-a-crochet', titulo: 'Pack digital: Guantes a crochet', precio: 3990, pagina: '/packs/pack-guantes-a-crochet.html' }
+    'pack-guantes-a-crochet': { slug: 'pack-guantes-a-crochet', titulo: 'Pack digital: Guantes a crochet', precio: 3990, pagina: '/packs/pack-guantes-a-crochet.html' },
+    'pack-diademas-a-crochet': { slug: 'pack-diademas-a-crochet', titulo: 'Pack digital: Diademas a crochet', precio: 3990, pagina: '/packs/pack-diademas-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

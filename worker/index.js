@@ -317,6 +317,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-guantes-a-crochet.pdf',
     pagina: '/packs/pack-guantes-a-crochet.html',
   },
+  {
+    slug: 'pack-diademas-a-crochet',
+    titulo: 'Pack digital: Diademas a crochet',
+    descripcion: '7 diademas y cintillos a crochet desde los 6 meses hasta la talla L (canalé, turbante con nudo, trenzada, orejera, pañoleta, cintillo forrado e infantil con orejitas), con moños, colets, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-diademas-a-crochet.pdf',
+    pagina: '/packs/pack-diademas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

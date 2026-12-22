@@ -34,7 +34,8 @@
     'pack-ponchos-a-crochet': { slug: 'pack-ponchos-a-crochet', titulo: 'Pack digital: Ponchos a crochet', precio: 3990, pagina: '/packs/pack-ponchos-a-crochet.html' },
     'pack-sueteres-a-crochet': { slug: 'pack-sueteres-a-crochet', titulo: 'Pack digital: Suéteres a crochet', precio: 3990, pagina: '/packs/pack-sueteres-a-crochet.html' },
     'pack-calcetines-a-crochet': { slug: 'pack-calcetines-a-crochet', titulo: 'Pack digital: Calcetines a crochet', precio: 3990, pagina: '/packs/pack-calcetines-a-crochet.html' },
-    'pack-pantuflas-a-crochet': { slug: 'pack-pantuflas-a-crochet', titulo: 'Pack digital: Pantuflas a crochet', precio: 3990, pagina: '/packs/pack-pantuflas-a-crochet.html' }
+    'pack-pantuflas-a-crochet': { slug: 'pack-pantuflas-a-crochet', titulo: 'Pack digital: Pantuflas a crochet', precio: 3990, pagina: '/packs/pack-pantuflas-a-crochet.html' },
+    'pack-vestidos-a-crochet': { slug: 'pack-vestidos-a-crochet', titulo: 'Pack digital: Vestidos a crochet', precio: 3990, pagina: '/packs/pack-vestidos-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

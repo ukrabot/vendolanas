@@ -231,6 +231,12 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-pantuflas-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-vestidos-a-crochet.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-vestidos-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.7</priority>
@@ -1774,7 +1780,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-vestido-a-crochet.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-vestido-a-crochet.webp</image:loc></image:image>
   </url>

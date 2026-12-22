@@ -285,6 +285,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-pantuflas-a-crochet.pdf',
     pagina: '/packs/pack-pantuflas-a-crochet.html',
   },
+  {
+    slug: 'pack-vestidos-a-crochet',
+    titulo: 'Pack digital: Vestidos a crochet',
+    descripcion: '7 vestidos a crochet de la S a la XXL y para niñas (clásico, playero, sin costuras, granny, lencero, con volantes e infantil), con escotes, mangas, forro, hilo y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-vestidos-a-crochet.pdf',
+    pagina: '/packs/pack-vestidos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -229,6 +229,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-puntos-de-crochet.pdf',
     pagina: '/packs/pack-puntos-de-crochet.html',
   },
+  {
+    slug: 'pack-bufandas-a-crochet',
+    titulo: 'Pack digital: Bufandas a crochet',
+    descripcion: '7 bufandas para niño y adulto con los puntos y las filas contadas (clásica, canalé a lo largo, punto V, express, canasta, con bolsillos y zorrito), flecos, rayas, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-bufandas-a-crochet.pdf',
+    pagina: '/packs/pack-bufandas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

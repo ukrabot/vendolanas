@@ -27,7 +27,8 @@
     'pack-mantas-a-crochet': { slug: 'pack-mantas-a-crochet', titulo: 'Pack digital: Mantas a crochet', precio: 3990, pagina: '/packs/pack-mantas-a-crochet.html' },
     'pack-cuidado-de-tejidos': { slug: 'pack-cuidado-de-tejidos', titulo: 'Pack digital: Cuidado de tejidos', precio: 3990, pagina: '/packs/pack-cuidado-de-tejidos.html' },
     'pack-gorros-a-crochet': { slug: 'pack-gorros-a-crochet', titulo: 'Pack digital: Gorros a crochet', precio: 3990, pagina: '/packs/pack-gorros-a-crochet.html' },
-    'pack-puntos-de-crochet': { slug: 'pack-puntos-de-crochet', titulo: 'Pack digital: Puntos de crochet', precio: 3990, pagina: '/packs/pack-puntos-de-crochet.html' }
+    'pack-puntos-de-crochet': { slug: 'pack-puntos-de-crochet', titulo: 'Pack digital: Puntos de crochet', precio: 3990, pagina: '/packs/pack-puntos-de-crochet.html' },
+    'pack-bufandas-a-crochet': { slug: 'pack-bufandas-a-crochet', titulo: 'Pack digital: Bufandas a crochet', precio: 3990, pagina: '/packs/pack-bufandas-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

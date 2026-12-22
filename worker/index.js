@@ -205,6 +205,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-mantas-a-crochet.pdf',
     pagina: '/packs/pack-mantas-a-crochet.html',
   },
+  {
+    slug: 'pack-cuidado-de-tejidos',
+    titulo: 'Pack digital: Cuidado de tejidos',
+    descripcion: 'Cómo lavar, secar, planchar y desmanchar lo que tejes: tabla por hilo, 20 manchas, símbolos de lavado, arreglos y 16 etiquetas de cuidado para imprimir. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-cuidado-de-tejidos.pdf',
+    pagina: '/packs/pack-cuidado-de-tejidos.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

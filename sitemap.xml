@@ -171,6 +171,12 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-mantas-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-cuidado-de-tejidos.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-cuidado-de-tejidos.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.7</priority>
@@ -202,7 +208,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-lavar-y-cuidar-la-lana.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-lavar-y-cuidar-la-lana.webp</image:loc></image:image>
   </url>

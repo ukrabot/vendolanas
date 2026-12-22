@@ -197,6 +197,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-granny-squares-a-crochet.pdf',
     pagina: '/packs/pack-granny-squares-a-crochet.html',
   },
+  {
+    slug: 'pack-mantas-a-crochet',
+    titulo: 'Pack digital: Mantas a crochet',
+    descripcion: '7 mantas para bebé, sofá y cama con los puntos contados (a rayas, ondas, de esquina a esquina, canasta, punto lino, granny gigante y escocesa), bordes, lana y costo por medida. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-mantas-a-crochet.pdf',
+    pagina: '/packs/pack-mantas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

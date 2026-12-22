@@ -245,6 +245,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-amigurumis-a-crochet.pdf',
     pagina: '/packs/pack-amigurumis-a-crochet.html',
   },
+  {
+    slug: 'pack-guia-de-lanas-e-hilos',
+    titulo: 'Pack digital: Guía de lanas e hilos',
+    descripcion: 'Guía para comprar la lana correcta: 16 fichas con foto, qué usar en 30 proyectos, precio por metro, reemplazos, mezclas, bebés, colores y listas de compra. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-guia-de-lanas-e-hilos.pdf',
+    pagina: '/packs/pack-guia-de-lanas-e-hilos.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

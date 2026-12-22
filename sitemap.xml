@@ -201,6 +201,12 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-amigurumis-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-guia-de-lanas-e-hilos.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-guia-de-lanas-e-hilos.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.7</priority>
@@ -214,7 +220,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/tipos-de-lana-para-tejer.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/tipos-de-lana-para-tejer.webp</image:loc></image:image>
   </url>

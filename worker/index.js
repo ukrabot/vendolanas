@@ -221,6 +221,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-gorros-a-crochet.pdf',
     pagina: '/packs/pack-gorros-a-crochet.html',
   },
+  {
+    slug: 'pack-puntos-de-crochet',
+    titulo: 'Pack digital: Puntos de crochet',
+    descripcion: 'Los puntos básicos lazo por lazo y 16 texturas con diagrama, múltiplo y cadena base, cómo leer patrones, 4 proyectos y tarjetas para imprimir. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-puntos-de-crochet.pdf',
+    pagina: '/packs/pack-puntos-de-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

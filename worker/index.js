@@ -165,6 +165,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-bucket-hats-a-crochet.pdf',
     pagina: '/packs/pack-bucket-hats-a-crochet.html',
   },
+  {
+    slug: 'pack-llaveros-a-crochet',
+    titulo: 'Pack digital: Llaveros a crochet',
+    descripcion: '10 llaveros escritos vuelta por vuelta (corazón en 3 tamaños, dona, palta, cactus, abejita, pollito, gatito, copihue, cinta y portalabial), cómo fijar la argolla, hilo y precio de venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-llaveros-a-crochet.pdf',
+    pagina: '/packs/pack-llaveros-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

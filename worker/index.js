@@ -293,6 +293,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-vestidos-a-crochet.pdf',
     pagina: '/packs/pack-vestidos-a-crochet.html',
   },
+  {
+    slug: 'pack-tops-a-crochet',
+    titulo: 'Pack digital: Tops a crochet',
+    descripcion: '7 tops a crochet de la S a la XXL y para niñas (musculosa, de red, con vuelo, cruzado, de un hombro, espalda con lazos e infantil), con escotes, mangas, hilo y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-tops-a-crochet.pdf',
+    pagina: '/packs/pack-tops-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

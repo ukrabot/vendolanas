@@ -181,6 +181,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-agujas-y-ganchillos.pdf',
     pagina: '/packs/pack-agujas-y-ganchillos.html',
   },
+  {
+    slug: 'pack-bolsos-a-crochet',
+    titulo: 'Pack digital: Bolsos a crochet',
+    descripcion: '7 bolsos en tres tamaños con los puntos contados (tote, bandolera, granny, de red, redondo, saco y trapillo exprés), asas que no se estiran, forro, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-bolsos-a-crochet.pdf',
+    pagina: '/packs/pack-bolsos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

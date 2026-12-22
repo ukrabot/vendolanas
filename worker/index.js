@@ -213,6 +213,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-cuidado-de-tejidos.pdf',
     pagina: '/packs/pack-cuidado-de-tejidos.html',
   },
+  {
+    slug: 'pack-gorros-a-crochet',
+    titulo: 'Pack digital: Gorros a crochet',
+    descripcion: '7 gorros con los puntos contados, de recién nacido a adulto L (clásico, acanalado, canalé, caído, express, con orejeras y osito), pompones, rayas, lana y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-gorros-a-crochet.pdf',
+    pagina: '/packs/pack-gorros-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

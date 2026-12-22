@@ -309,6 +309,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-bikinis-a-crochet.pdf',
     pagina: '/packs/pack-bikinis-a-crochet.html',
   },
+  {
+    slug: 'pack-guantes-a-crochet',
+    titulo: 'Pack digital: Guantes a crochet',
+    descripcion: '7 guantes a crochet de la XS a la XL y para niños (mitones, de un rectángulo, con dedos, manoplas, convertibles, largos e infantiles), con puño que estira, cada dedo contado, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-guantes-a-crochet.pdf',
+    pagina: '/packs/pack-guantes-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

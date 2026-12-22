@@ -189,6 +189,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-bolsos-a-crochet.pdf',
     pagina: '/packs/pack-bolsos-a-crochet.html',
   },
+  {
+    slug: 'pack-granny-squares-a-crochet',
+    titulo: 'Pack digital: Granny squares a crochet',
+    descripcion: '8 cuadrados con 15 puntos por lado que se unen entre sí (clásico, sólido, sol, círculo, flor, piñas, cruz y calado), 4 uniones y 5 proyectos calculados: manta, bufanda, cojín, chaleco y posavasos. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-granny-squares-a-crochet.pdf',
+    pagina: '/packs/pack-granny-squares-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

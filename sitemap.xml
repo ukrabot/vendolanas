@@ -159,6 +159,12 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-bolsos-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-granny-squares-a-crochet.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-granny-squares-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.7</priority>
@@ -202,7 +208,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/granny-square-cuadrado-de-la-abuela.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/granny-square-cuadrado-de-la-abuela.webp</image:loc></image:image>
   </url>

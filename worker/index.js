@@ -325,6 +325,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-diademas-a-crochet.pdf',
     pagina: '/packs/pack-diademas-a-crochet.html',
   },
+  {
+    slug: 'pack-cobijas-de-bebe-a-crochet',
+    titulo: 'Pack digital: Cobijas de bebé a crochet',
+    descripcion: '7 cobijas de bebé a crochet de tejido cerrado (lisa con ondas, punto arroz, corazones, redonda, con capucha, de cuadros y tuto de conejo), con indicaciones de seguridad, bordes, nombre bordado, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-cobijas-de-bebe-a-crochet.pdf',
+    pagina: '/packs/pack-cobijas-de-bebe-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

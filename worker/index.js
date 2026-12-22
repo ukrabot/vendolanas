@@ -301,6 +301,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-tops-a-crochet.pdf',
     pagina: '/packs/pack-tops-a-crochet.html',
   },
+  {
+    slug: 'pack-bikinis-a-crochet',
+    titulo: 'Pack digital: Bikinis a crochet',
+    descripcion: 'Bikinis a crochet de la S a la XXL: 3 tops (triángulo, bandeau y deportivo), 3 calzones (de lazos, clásico y de tiro alto) y un traje de baño entero, con forro, elásticos, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-bikinis-a-crochet.pdf',
+    pagina: '/packs/pack-bikinis-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

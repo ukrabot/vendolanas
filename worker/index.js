@@ -237,6 +237,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-bufandas-a-crochet.pdf',
     pagina: '/packs/pack-bufandas-a-crochet.html',
   },
+  {
+    slug: 'pack-amigurumis-a-crochet',
+    titulo: 'Pack digital: Amigurumis a crochet',
+    descripcion: '7 amigurumis con todas las vueltas contadas (pulpito, pollito, osito, conejita, gatito, dinosaurio y ballena), técnicas con dibujos, caras, armado, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-amigurumis-a-crochet.pdf',
+    pagina: '/packs/pack-amigurumis-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -18,7 +18,8 @@
     'pack-cojines-a-crochet': { slug: 'pack-cojines-a-crochet', titulo: 'Pack digital: Fundas de cojín a crochet', precio: 3990, pagina: '/packs/pack-cojines-a-crochet.html' },
     'pack-flores-a-crochet': { slug: 'pack-flores-a-crochet', titulo: 'Pack digital: Flores a crochet', precio: 3990, pagina: '/packs/pack-flores-a-crochet.html' },
     'pack-crop-tops-a-crochet': { slug: 'pack-crop-tops-a-crochet', titulo: 'Pack digital: Crop tops a crochet', precio: 3990, pagina: '/packs/pack-crop-tops-a-crochet.html' },
-    'pack-cuellos-a-crochet': { slug: 'pack-cuellos-a-crochet', titulo: 'Pack digital: Cuellos a crochet', precio: 3990, pagina: '/packs/pack-cuellos-a-crochet.html' }
+    'pack-cuellos-a-crochet': { slug: 'pack-cuellos-a-crochet', titulo: 'Pack digital: Cuellos a crochet', precio: 3990, pagina: '/packs/pack-cuellos-a-crochet.html' },
+    'pack-bucket-hats-a-crochet': { slug: 'pack-bucket-hats-a-crochet', titulo: 'Pack digital: Bucket hats a crochet', precio: 3990, pagina: '/packs/pack-bucket-hats-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

@@ -157,6 +157,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-cuellos-a-crochet.pdf',
     pagina: '/packs/pack-cuellos-a-crochet.html',
   },
+  {
+    slug: 'pack-bucket-hats-a-crochet',
+    titulo: 'Pack digital: Bucket hats a crochet',
+    descripcion: '7 sombreros de pescador de niño a talla L con los puntos contados (clásico, a cuadros, granny, calado, reversible, de ala ancha y osito), hilo y costo por talla. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-bucket-hats-a-crochet.pdf',
+    pagina: '/packs/pack-bucket-hats-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

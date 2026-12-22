@@ -277,6 +277,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-calcetines-a-crochet.pdf',
     pagina: '/packs/pack-calcetines-a-crochet.html',
   },
+  {
+    slug: 'pack-pantuflas-a-crochet',
+    titulo: 'Pack digital: Pantuflas a crochet',
+    descripcion: '7 pantuflas a crochet del 24 al 44 (clásica, botín, chala, ballerina, de un rectángulo, animalitos y tipo zapatilla), con la suela contada vuelta por vuelta, antideslizantes, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-pantuflas-a-crochet.pdf',
+    pagina: '/packs/pack-pantuflas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

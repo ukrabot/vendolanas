@@ -253,6 +253,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-guia-de-lanas-e-hilos.pdf',
     pagina: '/packs/pack-guia-de-lanas-e-hilos.html',
   },
+  {
+    slug: 'pack-ponchos-a-crochet',
+    titulo: 'Pack digital: Ponchos a crochet',
+    descripcion: '7 ponchos a crochet de la S a la XL y para niños (clásico, express, granny, sin costuras, ruana, capelet e infantil con capucha), armado con dibujos, cuellos, flecos, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-ponchos-a-crochet.pdf',
+    pagina: '/packs/pack-ponchos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

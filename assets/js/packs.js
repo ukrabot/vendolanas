@@ -30,7 +30,8 @@
     'pack-puntos-de-crochet': { slug: 'pack-puntos-de-crochet', titulo: 'Pack digital: Puntos de crochet', precio: 3990, pagina: '/packs/pack-puntos-de-crochet.html' },
     'pack-bufandas-a-crochet': { slug: 'pack-bufandas-a-crochet', titulo: 'Pack digital: Bufandas a crochet', precio: 3990, pagina: '/packs/pack-bufandas-a-crochet.html' },
     'pack-amigurumis-a-crochet': { slug: 'pack-amigurumis-a-crochet', titulo: 'Pack digital: Amigurumis a crochet', precio: 3990, pagina: '/packs/pack-amigurumis-a-crochet.html' },
-    'pack-guia-de-lanas-e-hilos': { slug: 'pack-guia-de-lanas-e-hilos', titulo: 'Pack digital: Guía de lanas e hilos', precio: 3990, pagina: '/packs/pack-guia-de-lanas-e-hilos.html' }
+    'pack-guia-de-lanas-e-hilos': { slug: 'pack-guia-de-lanas-e-hilos', titulo: 'Pack digital: Guía de lanas e hilos', precio: 3990, pagina: '/packs/pack-guia-de-lanas-e-hilos.html' },
+    'pack-ponchos-a-crochet': { slug: 'pack-ponchos-a-crochet', titulo: 'Pack digital: Ponchos a crochet', precio: 3990, pagina: '/packs/pack-ponchos-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

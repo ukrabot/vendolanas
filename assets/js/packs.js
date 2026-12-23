@@ -43,7 +43,8 @@
     'pack-cobijas-de-bebe-a-crochet': { slug: 'pack-cobijas-de-bebe-a-crochet', titulo: 'Pack digital: Cobijas de bebé a crochet', precio: 3990, pagina: '/packs/pack-cobijas-de-bebe-a-crochet.html' },
     'pack-posavasos-a-crochet': { slug: 'pack-posavasos-a-crochet', titulo: 'Pack digital: Posavasos a crochet', precio: 3990, pagina: '/packs/pack-posavasos-a-crochet.html' },
     'pack-agarraderas-a-crochet': { slug: 'pack-agarraderas-a-crochet', titulo: 'Pack digital: Agarraderas a crochet', precio: 3990, pagina: '/packs/pack-agarraderas-a-crochet.html' },
-    'pack-maceteros-colgantes-a-crochet': { slug: 'pack-maceteros-colgantes-a-crochet', titulo: 'Pack digital: Maceteros colgantes a crochet', precio: 3990, pagina: '/packs/pack-maceteros-colgantes-a-crochet.html' }
+    'pack-maceteros-colgantes-a-crochet': { slug: 'pack-maceteros-colgantes-a-crochet', titulo: 'Pack digital: Maceteros colgantes a crochet', precio: 3990, pagina: '/packs/pack-maceteros-colgantes-a-crochet.html' },
+    'pack-mandalas-a-crochet': { slug: 'pack-mandalas-a-crochet', titulo: 'Pack digital: Mandalas a crochet', precio: 3990, pagina: '/packs/pack-mandalas-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

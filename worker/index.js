@@ -357,6 +357,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-maceteros-colgantes-a-crochet.pdf',
     pagina: '/packs/pack-maceteros-colgantes-a-crochet.html',
   },
+  {
+    slug: 'pack-mandalas-a-crochet',
+    titulo: 'Pack digital: Mandalas a crochet',
+    descripcion: '7 mandalas a crochet (arcoíris, sol, espiral, loto en capas, atrapasueños, texturas y reloj de pared), con los puntos de cada vuelta, paletas, montaje en aro, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-mandalas-a-crochet.pdf',
+    pagina: '/packs/pack-mandalas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

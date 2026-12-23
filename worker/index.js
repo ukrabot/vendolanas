@@ -333,6 +333,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-cobijas-de-bebe-a-crochet.pdf',
     pagina: '/packs/pack-cobijas-de-bebe-a-crochet.html',
   },
+  {
+    slug: 'pack-posavasos-a-crochet',
+    titulo: 'Pack digital: Posavasos a crochet',
+    descripcion: '7 juegos de posavasos a crochet (redondos, frutas, corazones, margaritas, hexágonos, vichy y cactus con macetero), con la medida para cada vaso, posatetera, colores, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-posavasos-a-crochet.pdf',
+    pagina: '/packs/pack-posavasos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

@@ -40,7 +40,8 @@
     'pack-bikinis-a-crochet': { slug: 'pack-bikinis-a-crochet', titulo: 'Pack digital: Bikinis a crochet', precio: 3990, pagina: '/packs/pack-bikinis-a-crochet.html' },
     'pack-guantes-a-crochet': { slug: 'pack-guantes-a-crochet', titulo: 'Pack digital: Guantes a crochet', precio: 3990, pagina: '/packs/pack-guantes-a-crochet.html' },
     'pack-diademas-a-crochet': { slug: 'pack-diademas-a-crochet', titulo: 'Pack digital: Diademas a crochet', precio: 3990, pagina: '/packs/pack-diademas-a-crochet.html' },
-    'pack-cobijas-de-bebe-a-crochet': { slug: 'pack-cobijas-de-bebe-a-crochet', titulo: 'Pack digital: Cobijas de bebé a crochet', precio: 3990, pagina: '/packs/pack-cobijas-de-bebe-a-crochet.html' }
+    'pack-cobijas-de-bebe-a-crochet': { slug: 'pack-cobijas-de-bebe-a-crochet', titulo: 'Pack digital: Cobijas de bebé a crochet', precio: 3990, pagina: '/packs/pack-cobijas-de-bebe-a-crochet.html' },
+    'pack-posavasos-a-crochet': { slug: 'pack-posavasos-a-crochet', titulo: 'Pack digital: Posavasos a crochet', precio: 3990, pagina: '/packs/pack-posavasos-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

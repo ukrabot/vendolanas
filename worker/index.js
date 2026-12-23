@@ -349,6 +349,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-agarraderas-a-crochet.pdf',
     pagina: '/packs/pack-agarraderas-a-crochet.html',
   },
+  {
+    slug: 'pack-maceteros-colgantes-a-crochet',
+    titulo: 'Pack digital: Maceteros colgantes a crochet',
+    descripcion: '7 maceteros colgantes a crochet (clásico, de red, boho con flecos, doble altura, de pared, trío de minis y repisa), por medida de maceta, con cuerdas firmes, ganchos, riego y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-maceteros-colgantes-a-crochet.pdf',
+    pagina: '/packs/pack-maceteros-colgantes-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

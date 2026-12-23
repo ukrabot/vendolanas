@@ -711,3 +711,8 @@ body.pk-modal-abierto { overflow: hidden; }
 
 /* Menú principal de 6 enlaces: más aire entre ellos */
 @media (min-width: 1081px) { header nav:has(.btn-ig) .nav-links { gap: 26px; } .nav-links a { font-size: .95rem; } }
+
+/* Packs digitales en la portada */
+.grupo-productos > .ver-mas { text-align: center; margin-top: 28px; }
+#cat-packs .producto-imagen { background: var(--crema-oscuro); padding: 14px; }
+#cat-packs .producto-imagen img { height: auto; aspect-ratio: 1 / 1; }

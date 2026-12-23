@@ -341,6 +341,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-posavasos-a-crochet.pdf',
     pagina: '/packs/pack-posavasos-a-crochet.html',
   },
+  {
+    slug: 'pack-agarraderas-a-crochet',
+    titulo: 'Pack digital: Agarraderas a crochet',
+    descripcion: '7 agarraderas a crochet de algodón (doble en una pieza, térmica a rayas, girasol, con bolsillo, gallina, fundas para mangos y guante doble), con punto térmico explicado, uso, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-agarraderas-a-crochet.pdf',
+    pagina: '/packs/pack-agarraderas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

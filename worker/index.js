@@ -365,6 +365,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-mandalas-a-crochet.pdf',
     pagina: '/packs/pack-mandalas-a-crochet.html',
   },
+  {
+    slug: 'pack-alfombras-a-crochet',
+    titulo: 'Pack digital: Alfombras a crochet',
+    descripcion: '7 alfombras a crochet de trapillo (redonda, rectangular, ovalada, medialuna, flor, granny gigante y de hexágonos) en varios tamaños, con ovillos, costo, antideslizante y lavado. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-alfombras-a-crochet.pdf',
+    pagina: '/packs/pack-alfombras-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

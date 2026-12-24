@@ -737,6 +737,8 @@ async function ppCrearOrden(env, pedido, items, origen) {
             brand_name: 'VendoLanas.cl',
             shipping_preference: 'NO_SHIPPING',
             user_action: 'PAY_NOW',
+            // GUEST_CHECKOUT abre primero el formulario de tarjeta. PayPal decide si lo ofrece a cada comprador.
+            landing_page: pedido.tarjeta ? 'GUEST_CHECKOUT' : 'LOGIN',
             payment_method_preference: 'IMMEDIATE_PAYMENT_REQUIRED',
             return_url: retorno,
             cancel_url: `${retorno}&cancelado=1`,
@@ -932,7 +934,9 @@ async function apiCheckout(request, env) {
   const email = String(b.email || '').trim().toLowerCase();
   if (nombre.length < 2) return error('Escribe tu nombre.');
   if (!emailValido(email)) return error('Revisa tu correo electrónico.');
-  const metodo = ['mp', 'flow', 'paypal'].includes(b.metodo) ? b.metodo : null;
+  // «paypal_tarjeta» es el mismo cobro con PayPal, pero abre el formulario de tarjeta en vez del inicio de sesión.
+  const tarjeta = b.metodo === 'paypal_tarjeta';
+  const metodo = tarjeta ? 'paypal' : ['mp', 'flow', 'paypal'].includes(b.metodo) ? b.metodo : null;
   if (!metodo) return error('Elige un medio de pago.');
   if (metodo === 'mp' && !env.MP_ACCESS_TOKEN) return error('Mercado Pago no está disponible en este momento.', 503);
   if (metodo === 'flow' && !(env.FLOW_API_KEY && env.FLOW_SECRET_KEY)) return error('Flow no está disponible en este momento.', 503);
@@ -947,7 +951,7 @@ async function apiCheckout(request, env) {
   }
   const total = items.reduce((a, i) => a + i.precio, 0);
   const origen = new URL(request.url).origin;
-  const pedido = { id: nuevoIdPedido(), clave: aleatorioHex(16), nombre, email, total };
+  const pedido = { id: nuevoIdPedido(), clave: aleatorioHex(16), nombre, email, total, tarjeta };
   await env.DB.prepare(
     "INSERT INTO pedidos (id, clave, nombre, email, items, total, metodo, estado, origen, creado) VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente', ?, ?)"
   ).bind(pedido.id, pedido.clave, nombre, email, JSON.stringify(items), total, metodo, origen, ahoraISO()).run();

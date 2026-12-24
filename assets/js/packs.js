@@ -146,13 +146,13 @@
     var form = raiz.querySelector('#pk-form');
     var errorBox = raiz.querySelector('#pk-error');
     var boton = raiz.querySelector('#pk-pagar');
-    var paypal = raiz.querySelector('#pk-paypal');
+    var paypal = raiz.querySelectorAll('[data-paypal]');
     var dolar = 0;
 
     // PayPal solo aparece cuando está configurado en el servidor.
-    if (paypal) {
+    if (paypal.length) {
       fetch('/api/config').then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (c) { if (c.paypal && c.pp_dolar) { dolar = c.pp_dolar; paypal.hidden = false; pintar(); } })
+        .then(function (c) { if (c.paypal && c.pp_dolar) { dolar = c.pp_dolar; paypal.forEach(function (el) { el.hidden = false; }); pintar(); } })
         .catch(function () { /* queda oculto */ });
     }
 
@@ -176,7 +176,7 @@
             '<strong>' + clp(p.precio) + '</strong></div>';
         }).join('');
         total.textContent = clp(suma);
-        if (dolar) raiz.querySelector('#pk-usd').textContent = usd(centavos / 100);
+        if (dolar) raiz.querySelectorAll('[data-usd]').forEach(function (el) { el.textContent = usd(centavos / 100); });
       });
     }
 

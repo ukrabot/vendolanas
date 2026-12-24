@@ -14,7 +14,7 @@
       gtag('config', 'G-41PD0LQ9WM');
     </script>
     <title>Carrito de Packs Digitales | VendoLanas</title>
-    <meta name="description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago o Flow.">
+    <meta name="description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago, Flow o PayPal.">
     <meta name="author" content="VendoLanas.cl">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#a94773">
@@ -28,7 +28,7 @@
     <meta property="og:locale" content="es_CL">
     <meta property="og:url" content="https://vendolanas.cl/packs/carrito.html">
     <meta property="og:title" content="Carrito de Packs Digitales | VendoLanas">
-    <meta property="og:description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago o Flow.">
+    <meta property="og:description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago, Flow o PayPal.">
     <meta property="og:image" content="https://vendolanas.cl/assets/img/og/pack-aros-a-crochet.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -37,7 +37,7 @@
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Carrito de Packs Digitales | VendoLanas">
-    <meta name="twitter:description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago o Flow.">
+    <meta name="twitter:description" content="Revisa tu carrito de packs digitales de VendoLanas y paga con Mercado Pago, Flow o PayPal.">
     <meta name="twitter:image" content="https://vendolanas.cl/assets/img/og/pack-aros-a-crochet.jpg">
     <meta name="twitter:image:alt" content="Carrito de packs digitales">
 
@@ -119,7 +119,8 @@
                         <legend>Medio de pago</legend>
                         <label class="pk-metodo"><input type="radio" name="metodo" value="mp" checked><span><strong>Mercado Pago</strong><span>Tarjetas de crédito, débito y saldo Mercado Pago</span></span></label>
                         <label class="pk-metodo"><input type="radio" name="metodo" value="flow"><span><strong>Flow</strong><span>Webpay y otros medios de pago chilenos</span></span></label>
-                        <label class="pk-metodo" id="pk-paypal" hidden><input type="radio" name="metodo" value="paypal"><span><strong>PayPal</strong><span>Se cobra en dólares: <b id="pk-usd">US$ 0,00</b>. Sirve desde cualquier país</span></span></label>
+                        <label class="pk-metodo" data-paypal hidden><input type="radio" name="metodo" value="paypal"><span><strong>PayPal</strong><span>Con tu cuenta PayPal. Se cobra en dólares: <b data-usd>US$ 0,00</b></span></span></label>
+                        <label class="pk-metodo" data-paypal hidden><input type="radio" name="metodo" value="paypal_tarjeta"><span><strong>Tarjeta internacional</strong><span>Crédito o débito en la página de PayPal, para pagar desde fuera de Chile. Se cobra en dólares: <b data-usd>US$ 0,00</b>. PayPal puede pedirte iniciar sesión</span></span></label>
                     </fieldset>
                     <label class="pk-acepto"><input type="checkbox" name="acepto" value="1" required><span>Entiendo que es un producto digital: recibiré un enlace de descarga personal válido por 60 días.</span></label>
                     <div class="pk-error" id="pk-error" role="alert" hidden></div>

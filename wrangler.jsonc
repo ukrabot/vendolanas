@@ -21,6 +21,8 @@
   "vars": {
     // Producción de Flow. Para probar con la cuenta sandbox usa https://sandbox.flow.cl/api
     "FLOW_API_URL": "https://www.flow.cl/api",
+    // Producción de PayPal. Para probar con la cuenta sandbox usa https://api-m.sandbox.paypal.com
+    "PAYPAL_API_URL": "https://api-m.paypal.com",
     // Remitente de los correos (solo si configuras RESEND_API_KEY). Ej: "VendoLanas <pedidos@vendolanas.cl>"
     "EMAIL_FROM": ""
   },

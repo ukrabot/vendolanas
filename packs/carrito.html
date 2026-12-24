@@ -119,11 +119,12 @@
                         <legend>Medio de pago</legend>
                         <label class="pk-metodo"><input type="radio" name="metodo" value="mp" checked><span><strong>Mercado Pago</strong><span>Tarjetas de crédito, débito y saldo Mercado Pago</span></span></label>
                         <label class="pk-metodo"><input type="radio" name="metodo" value="flow"><span><strong>Flow</strong><span>Webpay y otros medios de pago chilenos</span></span></label>
+                        <label class="pk-metodo" id="pk-paypal" hidden><input type="radio" name="metodo" value="paypal"><span><strong>PayPal</strong><span>Se cobra en dólares: <b id="pk-usd">US$ 0,00</b>. Sirve desde cualquier país</span></span></label>
                     </fieldset>
                     <label class="pk-acepto"><input type="checkbox" name="acepto" value="1" required><span>Entiendo que es un producto digital: recibiré un enlace de descarga personal válido por 60 días.</span></label>
                     <div class="pk-error" id="pk-error" role="alert" hidden></div>
                     <button type="submit" class="btn btn-block" id="pk-pagar" style="margin-top:18px;width:100%">Ir a pagar</button>
-                    <p class="pk-seguro">Serás dirigido a la página segura de Mercado Pago o Flow. VendoLanas no ve ni guarda los datos de tu tarjeta.</p>
+                    <p class="pk-seguro">Serás dirigido a la página segura del medio de pago que elijas. VendoLanas no ve ni guarda los datos de tu tarjeta.</p>
                 </form>
             </div>
         </section>

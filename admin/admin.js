@@ -5,6 +5,7 @@
   function clp(n) { return '$' + Number(n || 0).toLocaleString('es-CL'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fecha(iso) { return iso ? new Date(iso).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' }) : ''; }
+  var MEDIOS = { mp: 'Mercado Pago', flow: 'Flow', paypal: 'PayPal' };
   var ESTADOS = { pagado: 'Pagado', pendiente: 'Pendiente', revisar: 'Revisar monto', rechazado: 'Rechazado', error: 'Error', reembolsado: 'Reembolsado' };
 
   function api(ruta, opciones) {
@@ -52,7 +53,7 @@
       $('#st-ventas').textContent = d.stats.ventas;
       $('#st-pendientes').textContent = d.stats.pendientes;
       correoActivo = d.correo_activo;
-      $('#adm-config').innerHTML = [['Mercado Pago', d.medios.mp], ['Flow', d.medios.flow], ['Envío de correos', d.correo_activo]]
+      $('#adm-config').innerHTML = [['Mercado Pago', d.medios.mp], ['Flow', d.medios.flow], ['PayPal', d.medios.paypal], ['Envío de correos', d.correo_activo]]
         .map(function (x) { return '<span>' + (x[1] ? '✅ ' : '⚠️ ') + x[0] + (x[1] ? ' activo' : ' sin configurar') + '</span>'; }).join('');
       totalPedidos = d.total;
       $('#pag-info').textContent = d.total ? (pagina * 50 + 1) + '–' + Math.min(d.total, pagina * 50 + 50) + ' de ' + d.total : '';
@@ -71,7 +72,7 @@
       '<td>' + esc(p.nombre) + '<br><small>' + esc(p.email) + '</small></td>' +
       '<td>' + p.items.map(function (i) { return esc(i.titulo); }).join('<br>') + '</td>' +
       '<td>' + clp(p.total) + (p.monto_pagado != null && p.monto_pagado !== p.total ? '<br><small>Pagó ' + clp(p.monto_pagado) + '</small>' : '') + '</td>' +
-      '<td>' + (p.metodo === 'mp' ? 'Mercado Pago' : 'Flow') + '</td>' +
+      '<td>' + esc(MEDIOS[p.metodo] || p.metodo) + (p.usd ? '<br><small>US$ ' + esc(p.usd.replace('.', ',')) + '</small>' : '') + '</td>' +
       '<td><span class="adm-estado e-' + esc(p.estado) + '">' + esc(ESTADOS[p.estado] || p.estado) + '</span>' + (p.pagado_en ? '<br><small>' + esc(fecha(p.pagado_en)) + '</small>' : '') + '</td>' +
       '<td>' + (pagado ? p.descargas + '/15' : '—') + '</td>' +
       '<td><div class="adm-acc">' +
@@ -127,6 +128,8 @@
     return api('ajustes').then(function (a) {
       $('#aj-activo').checked = a.popup_activo;
       $('#aj-seg').value = a.popup_segundos;
+      $('#pp-dolar').value = a.pp_dolar;
+      ejemploDolar();
     }).catch(function (e) { msg($('#adm-msg-ajustes'), e.message, 'err'); });
   }
   $('#aj-guardar').addEventListener('click', function () {
@@ -137,6 +140,19 @@
       .then(function (a) {
         msg(m, a.popup_activo ? 'Guardado. El mensaje aparecerá a los ' + a.popup_segundos + ' segundos de lectura (puede tardar hasta 1 minuto en aplicarse).' : 'Guardado. El mensaje emergente quedó desactivado.', 'ok');
       })
+      .catch(function (e) { msg(m, e.message, 'err'); });
+  });
+
+  function ejemploDolar() {
+    var v = Number($('#pp-dolar').value);
+    $('#pp-ejemplo').textContent = v >= 500 && v <= 3000 ? 'Un pack de $3.990 se cobra US$ ' + (Math.round(399000 / v) / 100).toFixed(2).replace('.', ',') : '';
+  }
+  $('#pp-dolar').addEventListener('input', ejemploDolar);
+  $('#pp-guardar').addEventListener('click', function () {
+    var m = $('#adm-msg-pp'), v = Number($('#pp-dolar').value);
+    if (!(v >= 500 && v <= 3000) || Math.round(v) !== v) { msg(m, 'Escribe un valor entre 500 y 3000, sin puntos ni decimales.', 'err'); return; }
+    api('ajustes', { method: 'PUT', body: JSON.stringify({ pp_dolar: v }) })
+      .then(function () { msg(m, 'Guardado. Puede tardar hasta 1 minuto en verse en el carrito.', 'ok'); })
       .catch(function (e) { msg(m, e.message, 'err'); });
   });
 

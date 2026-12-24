@@ -65,6 +65,7 @@
   }
   function agregar(slug) { var l = leer(); if (l.indexOf(slug) === -1) l.push(slug); guardar(l); }
   function quitar(slug) { guardar(leer().filter(function (s) { return s !== slug; })); }
+  function usd(n) { return 'US$ ' + Number(n).toFixed(2).replace('.', ','); }
   function clp(n) { return '$' + Number(n).toLocaleString('es-CL'); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -145,6 +146,15 @@
     var form = raiz.querySelector('#pk-form');
     var errorBox = raiz.querySelector('#pk-error');
     var boton = raiz.querySelector('#pk-pagar');
+    var paypal = raiz.querySelector('#pk-paypal');
+    var dolar = 0;
+
+    // PayPal solo aparece cuando está configurado en el servidor.
+    if (paypal) {
+      fetch('/api/config').then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (c) { if (c.paypal && c.pp_dolar) { dolar = c.pp_dolar; paypal.hidden = false; pintar(); } })
+        .catch(function () { /* queda oculto */ });
+    }
 
     function pintar() {
       cargarCatalogo().then(function (cat) {
@@ -157,14 +167,16 @@
           return;
         }
         boton.disabled = false;
-        var suma = 0;
+        var suma = 0, centavos = 0;
         lista.innerHTML = items.map(function (s) {
           var p = cat[s]; suma += p.precio;
+          if (dolar) centavos += Math.round(p.precio * 100 / dolar);
           return '<div class="pk-item"><img src="' + (IMAGEN[s] || '/assets/img/packs/' + s + '-portada.webp') + '" alt="" width="72" height="72">' +
             '<div><h3><a href="' + esc(p.pagina || '/packs/') + '">' + esc(p.titulo) + '</a></h3><button type="button" class="pk-quitar" data-quitar="' + esc(s) + '">Quitar</button></div>' +
             '<strong>' + clp(p.precio) + '</strong></div>';
         }).join('');
         total.textContent = clp(suma);
+        if (dolar) raiz.querySelector('#pk-usd').textContent = usd(centavos / 100);
       });
     }
 
@@ -224,7 +236,7 @@
           var d = res.d;
           if (d.estado === 'pagado') {
             guardar(leer().filter(function (s) { return !d.items.some(function (i) { return i.slug === s; }); }));
-            caja.innerHTML = '<h2>¡Pago confirmado!</h2><p>Pedido <strong>' + esc(d.id) + '</strong> · ' + clp(d.total) + '</p>' +
+            caja.innerHTML = '<h2>¡Pago confirmado!</h2><p>Pedido <strong>' + esc(d.id) + '</strong> · ' + (d.total_usd ? usd(d.total_usd) : clp(d.total)) + '</p>' +
               '<div class="pk-descargas">' + d.descargas.map(function (x) {
                 return '<a class="btn btn-primario" href="' + esc(x.url) + '">Descargar ' + esc(x.titulo) + ' (PDF)</a>';
               }).join('') + '</div>' +

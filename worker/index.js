@@ -2,7 +2,7 @@
  * VendoLanas.cl — Worker de Cloudflare
  *
  * Sirve el sitio estático (binding ASSETS) y agrega una pequeña API para vender
- * packs digitales con Mercado Pago (Checkout Pro) y Flow, entregar las descargas
+ * packs digitales con Mercado Pago (Checkout Pro), Flow y PayPal, entregar las descargas
  * de forma protegida y alimentar el panel de administración.
  *
  * Los PDF de los packs NO están en el repositorio (es público): se suben desde
@@ -12,11 +12,13 @@
  *   MP_ACCESS_TOKEN      Access Token de Mercado Pago
  *   FLOW_API_KEY         API Key de Flow
  *   FLOW_SECRET_KEY      Secret Key de Flow
+ *   PAYPAL_CLIENT_ID     Client ID de la app de PayPal (Live)
+ *   PAYPAL_SECRET        Secret de la app de PayPal (Live)
  *   ADMIN_PASSWORD       Contraseña del panel /admin/
  *   MP_WEBHOOK_SECRET    (opcional) clave secreta de webhooks de Mercado Pago
  *   RESEND_API_KEY       (opcional) para enviar el enlace por correo
  * Variables (wrangler.jsonc → vars):
- *   FLOW_API_URL, MP_API_URL, EMAIL_FROM
+ *   FLOW_API_URL, MP_API_URL, PAYPAL_API_URL, EMAIL_FROM
  */
 
 const MAX_DESCARGAS = 15;
@@ -32,8 +34,9 @@ const IG_MAX_ARCHIVO = 8000000;
 const SESION_HORAS = 12;
 
 // Ajustes editables desde el panel (mensaje emergente de los artículos).
+// pp_dolar: pesos por dólar que se usan para cobrar con PayPal, que no acepta pesos chilenos.
 // popup_*: mensaje de packs en los artículos. ig_*: mensaje "Síguenos en Instagram" en la portada y las fichas de producto.
-const AJUSTES_INICIALES = { popup_activo: 1, popup_segundos: 20, ig_activo: 1, ig_segundos: 20, ig_dias: 7 };
+const AJUSTES_INICIALES = { popup_activo: 1, popup_segundos: 20, ig_activo: 1, ig_segundos: 20, ig_dias: 7, pp_dolar: 1000 };
 
 // Packs iniciales. El panel admin puede cambiar título, precio y estado.
 const PACKS_INICIALES = [
@@ -499,7 +502,20 @@ async function prepararDB(env) {
         .bind(p.slug, p.titulo, p.descripcion, p.precio, p.archivo, p.pagina, ahoraISO())
     ),
   ]);
+  await migrarDB(env);
   dbLista = true;
+}
+
+// Agrega las columnas nuevas a una base ya creada. Si falla, solo afecta a PayPal.
+async function migrarDB(env) {
+  try {
+    const { results } = await env.DB.prepare('PRAGMA table_info(pedidos)').all();
+    if (!results.some((c) => c.name === 'usd_centavos')) {
+      await env.DB.prepare('ALTER TABLE pedidos ADD COLUMN usd_centavos INTEGER').run();
+    }
+  } catch (e) {
+    console.log('migrar', e.message);
+  }
 }
 
 async function obtenerPedido(env, id) {
@@ -639,6 +655,144 @@ async function flowProcesarToken(env, token, ctx) {
 }
 
 // ---------------------------------------------------------------------------
+// PayPal (Orders v2). Cobra en dólares: PayPal no acepta pesos chilenos.
+// ---------------------------------------------------------------------------
+function ppActivo(env) {
+  return !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET);
+}
+
+// Misma cuenta que hace el carrito (assets/js/packs.js): cada pack se convierte y redondea por separado.
+function aCentavosUSD(clp, dolar) {
+  return Math.round((clp * 100) / dolar);
+}
+
+function usd(centavos) {
+  return (centavos / 100).toFixed(2);
+}
+
+let ppSesion = null;
+
+async function ppToken(env) {
+  if (ppSesion && ppSesion.cliente === env.PAYPAL_CLIENT_ID && ppSesion.vence > Date.now()) return ppSesion.token;
+  const r = await fetch(`${ppBase(env)}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${btoa(`${String(env.PAYPAL_CLIENT_ID).trim()}:${String(env.PAYPAL_SECRET).trim()}`)}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: 'grant_type=client_credentials',
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.access_token) throw new Error(`PayPal (token) respondió ${r.status}: ${data.error_description || 'error'}`);
+  ppSesion = { cliente: env.PAYPAL_CLIENT_ID, token: data.access_token, vence: Date.now() + (Number(data.expires_in || 600) - 120) * 1000 };
+  return ppSesion.token;
+}
+
+function ppBase(env) {
+  return env.PAYPAL_API_URL || 'https://api-m.paypal.com';
+}
+
+async function ppLlamar(env, ruta, opciones = {}) {
+  const r = await fetch(`${ppBase(env)}${ruta}`, {
+    method: opciones.method || 'GET',
+    headers: {
+      Authorization: `Bearer ${await ppToken(env)}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+      ...(opciones.idempotencia ? { 'PayPal-Request-Id': opciones.idempotencia } : {}),
+    },
+    body: opciones.body ? JSON.stringify(opciones.body) : undefined,
+  });
+  if (r.status === 401) ppSesion = null;
+  return { status: r.status, ok: r.ok, data: await r.json().catch(() => ({})) };
+}
+
+function ppDetalle(data) {
+  return (data.details && data.details[0] && data.details[0].issue) || data.name || 'error';
+}
+
+async function ppCrearOrden(env, pedido, items, origen) {
+  const { pp_dolar: dolar } = await leerAjustes(env);
+  const lineas = items.map((it) => ({ ...it, centavos: aCentavosUSD(it.precio, dolar) }));
+  const total = lineas.reduce((a, i) => a + i.centavos, 0);
+  // El monto en dólares queda guardado: es el que se compara cuando llega el pago.
+  await env.DB.prepare('UPDATE pedidos SET usd_centavos = ? WHERE id = ?').bind(total, pedido.id).run();
+  const monto = (c) => ({ currency_code: 'USD', value: usd(c) });
+  const retorno = `${origen}/api/retorno/paypal?pedido=${pedido.id}&k=${pedido.clave}`;
+  const r = await ppLlamar(env, '/v2/checkout/orders', {
+    method: 'POST',
+    idempotencia: pedido.id,
+    body: {
+      intent: 'CAPTURE',
+      purchase_units: [{
+        custom_id: pedido.id,
+        invoice_id: pedido.id,
+        description: 'Packs digitales VendoLanas.cl',
+        amount: { ...monto(total), breakdown: { item_total: monto(total) } },
+        items: lineas.map((i) => ({ name: i.titulo.slice(0, 120), quantity: '1', category: 'DIGITAL_GOODS', unit_amount: monto(i.centavos) })),
+      }],
+      payment_source: {
+        paypal: {
+          experience_context: {
+            brand_name: 'VendoLanas.cl',
+            shipping_preference: 'NO_SHIPPING',
+            user_action: 'PAY_NOW',
+            payment_method_preference: 'IMMEDIATE_PAYMENT_REQUIRED',
+            return_url: retorno,
+            cancel_url: `${retorno}&cancelado=1`,
+          },
+        },
+      },
+    },
+  });
+  const enlace = (r.data.links || []).find((l) => l.rel === 'payer-action' || l.rel === 'approve');
+  if (!r.ok || !r.data.id || !enlace) throw new Error(`PayPal respondió ${r.status}: ${ppDetalle(r.data)}`);
+  return { url: enlace.href, ref: r.data.id };
+}
+
+// Consulta la orden en PayPal y, si el cliente ya la aprobó, la cobra. Nunca confía en datos que lleguen por la URL o el aviso.
+async function ppProcesarOrden(env, idOrden, ctx, cobrar = true) {
+  const p = await env.DB.prepare("SELECT * FROM pedidos WHERE metodo = 'paypal' AND proveedor_ref = ?").bind(idOrden).first();
+  if (!p || p.estado === 'pagado') return p;
+  const ruta = `/v2/checkout/orders/${encodeURIComponent(idOrden)}`;
+  let r = await ppLlamar(env, ruta);
+  if (r.status === 404) return p; // la orden venció sin pagarse
+  if (!r.ok) throw new Error(`PayPal (orden) respondió ${r.status}: ${ppDetalle(r.data)}`);
+  if (r.data.status === 'APPROVED' && cobrar) {
+    const c = await ppLlamar(env, `${ruta}/capture`, { method: 'POST', idempotencia: `cobro-${p.id}`, body: {} });
+    if (!c.ok) {
+      const falla = ppDetalle(c.data);
+      if (falla !== 'ORDER_ALREADY_CAPTURED') {
+        if (c.status === 422) {
+          console.log('paypal cobro', falla);
+          await marcarEstado(env, p.id, 'rechazado', idOrden);
+          return obtenerPedido(env, p.id);
+        }
+        throw new Error(`PayPal (cobro) respondió ${c.status}: ${falla}`);
+      }
+    }
+    r = await ppLlamar(env, ruta);
+    if (!r.ok) throw new Error(`PayPal (orden) respondió ${r.status}: ${ppDetalle(r.data)}`);
+  }
+  const unidad = (r.data.purchase_units || [])[0] || {};
+  const pago = ((unidad.payments && unidad.payments.captures) || [])[0];
+  if (!pago || unidad.custom_id !== p.id) return p;
+  const centavos = Math.round(Number(pago.amount.value) * 100);
+  if (pago.status === 'COMPLETED') {
+    if (pago.amount.currency_code === 'USD' && centavos === p.usd_centavos) return marcarPagado(env, p.id, p.total, String(pago.id), ctx);
+    // Nunca entregar si el monto no calza con el pedido.
+    await marcarEstado(env, p.id, 'revisar', `${pago.id} (${pago.amount.currency_code} ${pago.amount.value})`);
+  } else if (pago.status === 'PENDING') {
+    await marcarEstado(env, p.id, 'revisar', String(pago.id));
+  } else if (pago.status === 'DECLINED' || pago.status === 'FAILED') {
+    await marcarEstado(env, p.id, 'rechazado', String(pago.id));
+  } else if (pago.status === 'REFUNDED') {
+    await marcarEstado(env, p.id, 'reembolsado', String(pago.id));
+  }
+  return obtenerPedido(env, p.id);
+}
+
+// ---------------------------------------------------------------------------
 // Estados de pedido, correo
 // ---------------------------------------------------------------------------
 async function marcarEstado(env, id, estado, pagoRef) {
@@ -697,6 +851,7 @@ function pedidoPublico(p, packs) {
     id: p.id,
     estado: p.estado,
     total: p.total,
+    total_usd: p.metodo === 'paypal' && p.usd_centavos ? usd(p.usd_centavos) : null,
     metodo: p.metodo,
     expira: p.expira,
     items: items.map((i) => ({ slug: i.slug, titulo: i.titulo, precio: i.precio })),
@@ -722,12 +877,13 @@ async function leerAjustes(env) {
   return {
     popup_activo: !!a.popup_activo, popup_segundos: a.popup_segundos,
     ig_activo: !!a.ig_activo, ig_segundos: a.ig_segundos, ig_dias: a.ig_dias,
+    pp_dolar: a.pp_dolar,
   };
 }
 
 async function apiConfig(env) {
   // Se cachea 1 minuto: un cambio en el panel se nota en el sitio en menos de un minuto.
-  return json(await leerAjustes(env), 200, { 'Cache-Control': 'public, max-age=60' });
+  return json({ ...(await leerAjustes(env)), paypal: ppActivo(env) }, 200, { 'Cache-Control': 'public, max-age=60' });
 }
 
 async function apiAdminGuardarAjustes(request, env) {
@@ -746,6 +902,11 @@ async function apiAdminGuardarAjustes(request, env) {
     if (!Number.isFinite(seg) || seg < 5 || seg > 600) return error('El tiempo debe estar entre 5 y 600 segundos.');
     if (!Number.isFinite(dias) || dias < 0 || dias > 90) return error('Los días deben estar entre 0 y 90.');
     cambios.push(['ig_segundos', seg], ['ig_dias', dias], ['ig_activo', b.ig_activo ? 1 : 0]);
+  }
+  if ('pp_dolar' in b) {
+    const dolar = Math.round(Number(b.pp_dolar));
+    if (!Number.isFinite(dolar) || dolar < 500 || dolar > 3000) return error('El valor del dólar debe estar entre $500 y $3.000.');
+    cambios.push(['pp_dolar', dolar]);
   }
   if (!cambios.length) return error('No hay ajustes para guardar.');
   await env.DB.batch(cambios.map(([k, v]) =>
@@ -771,10 +932,11 @@ async function apiCheckout(request, env) {
   const email = String(b.email || '').trim().toLowerCase();
   if (nombre.length < 2) return error('Escribe tu nombre.');
   if (!emailValido(email)) return error('Revisa tu correo electrónico.');
-  const metodo = b.metodo === 'flow' ? 'flow' : b.metodo === 'mp' ? 'mp' : null;
+  const metodo = ['mp', 'flow', 'paypal'].includes(b.metodo) ? b.metodo : null;
   if (!metodo) return error('Elige un medio de pago.');
   if (metodo === 'mp' && !env.MP_ACCESS_TOKEN) return error('Mercado Pago no está disponible en este momento.', 503);
   if (metodo === 'flow' && !(env.FLOW_API_KEY && env.FLOW_SECRET_KEY)) return error('Flow no está disponible en este momento.', 503);
+  if (metodo === 'paypal' && !ppActivo(env)) return error('PayPal no está disponible en este momento.', 503);
 
   const packs = await mapaPacks(env);
   const items = [];
@@ -791,7 +953,8 @@ async function apiCheckout(request, env) {
   ).bind(pedido.id, pedido.clave, nombre, email, JSON.stringify(items), total, metodo, origen, ahoraISO()).run();
 
   try {
-    const r = metodo === 'mp' ? await mpCrearPreferencia(env, pedido, items, origen) : await flowCrearPago(env, pedido, items, origen);
+    const crear = { mp: mpCrearPreferencia, flow: flowCrearPago, paypal: ppCrearOrden }[metodo];
+    const r = await crear(env, pedido, items, origen);
     await env.DB.prepare('UPDATE pedidos SET proveedor_ref = ? WHERE id = ?').bind(r.ref, pedido.id).run();
     return json({ url: r.url, pedido: pedido.id });
   } catch (e) {
@@ -869,6 +1032,42 @@ async function apiRetornoFlow(request, env, ctx) {
       await flowProcesarToken(env, token, ctx);
     } catch (e) {
       console.log('retorno flow', e.message);
+    }
+  }
+  return redirigir(`/packs/gracias?pedido=${encodeURIComponent(p.id)}&k=${encodeURIComponent(k)}`);
+}
+
+// Aviso de PayPal: solo se usa para saber qué orden revisar; el estado siempre se consulta directo a PayPal.
+async function apiWebhookPayPal(request, env, ctx) {
+  if (!ppActivo(env)) return new Response('ok');
+  const b = await request.json().catch(() => ({}));
+  const rec = b.resource || {};
+  const relacionados = (rec.supplementary_data && rec.supplementary_data.related_ids) || {};
+  const id = String(b.event_type || '').startsWith('CHECKOUT.ORDER.') ? rec.id : relacionados.order_id;
+  if (!id) return new Response('ok');
+  try {
+    await ppProcesarOrden(env, String(id), ctx);
+  } catch (e) {
+    console.log('webhook paypal', e.message);
+    return new Response('reintentar', { status: 500 });
+  }
+  return new Response('ok');
+}
+
+async function apiRetornoPayPal(request, env, ctx) {
+  const u = new URL(request.url);
+  const k = u.searchParams.get('k');
+  const p = await pedidoConClave(env, u.searchParams.get('pedido'), k);
+  if (!p || p.metodo !== 'paypal') return redirigir('/packs/carrito');
+  if (u.searchParams.get('cancelado')) {
+    if (p.estado === 'pendiente') await marcarEstado(env, p.id, 'rechazado', null);
+    return redirigir('/packs/carrito');
+  }
+  if (p.estado !== 'pagado' && p.proveedor_ref) {
+    try {
+      await ppProcesarOrden(env, p.proveedor_ref, ctx);
+    } catch (e) {
+      console.log('retorno paypal', e.message);
     }
   }
   return redirigir(`/packs/gracias?pedido=${encodeURIComponent(p.id)}&k=${encodeURIComponent(k)}`);
@@ -969,6 +1168,7 @@ function apiLogout() {
 function pedidoAdmin(p) {
   return {
     id: p.id, nombre: p.nombre, email: p.email, items: JSON.parse(p.items), total: p.total, metodo: p.metodo,
+    usd: p.usd_centavos ? usd(p.usd_centavos) : null,
     estado: p.estado, creado: p.creado, pagado_en: p.pagado_en, expira: p.expira, descargas: p.descargas,
     monto_pagado: p.monto_pagado, pago_ref: p.pago_ref, email_enviado: !!p.email_enviado, enlace: enlacePedido(p),
   };
@@ -998,13 +1198,14 @@ async function apiAdminResumen(request, env) {
     total: conteo.n,
     pagina,
     correo_activo: !!(env.RESEND_API_KEY && env.EMAIL_FROM),
-    medios: { mp: !!env.MP_ACCESS_TOKEN, flow: !!(env.FLOW_API_KEY && env.FLOW_SECRET_KEY) },
+    medios: { mp: !!env.MP_ACCESS_TOKEN, flow: !!(env.FLOW_API_KEY && env.FLOW_SECRET_KEY), paypal: ppActivo(env) },
   });
 }
 
 // Vuelve a consultar el estado al medio de pago (por si un aviso no llegó).
 // Devuelve un mensaje si no se puede consultar; lanza si el medio de pago falla.
-async function verificarConProveedor(env, p, ctx) {
+// Con PayPal, `cobrar` indica si además se cobra una orden que el cliente aprobó pero no se alcanzó a cobrar.
+async function verificarConProveedor(env, p, ctx, cobrar = true) {
   if (p.metodo === 'mp') {
     if (!env.MP_ACCESS_TOKEN) return 'Mercado Pago no está configurado.';
     const r = await fetch(`${mpBase(env)}/v1/payments/search?external_reference=${encodeURIComponent(p.id)}&sort=date_created&criteria=desc`, {
@@ -1015,6 +1216,9 @@ async function verificarConProveedor(env, p, ctx) {
     const pagos = data.results || [];
     const aprobado = pagos.find((x) => x.status === 'approved') || pagos[0];
     if (aprobado) await mpProcesarPago(env, String(aprobado.id), ctx);
+  } else if (p.metodo === 'paypal') {
+    if (!ppActivo(env)) return 'PayPal no está configurado.';
+    if (p.proveedor_ref) await ppProcesarOrden(env, p.proveedor_ref, ctx, cobrar);
   } else if (p.proveedor_ref) {
     if (!(env.FLOW_API_KEY && env.FLOW_SECRET_KEY)) return 'Flow no está configurado.';
     await flowProcesarToken(env, p.proveedor_ref, ctx);
@@ -1039,7 +1243,7 @@ async function apiAdminAccion(request, env, id, accion, ctx) {
     // Antes de borrar un pedido no pagado, se confirma con el medio de pago que de verdad no se pagó.
     if (p.estado !== 'pagado' && p.proveedor_ref) {
       try {
-        const falla = await verificarConProveedor(env, p, ctx);
+        const falla = await verificarConProveedor(env, p, ctx, false);
         if (falla) return error(`${falla} No se eliminó el pedido.`);
       } catch (e) {
         console.log('eliminar/verificar', e.message);
@@ -1295,10 +1499,12 @@ async function rutaApi(request, env, ctx) {
     case 'webhooks':
       if (partes[1] === 'mercadopago' && m === 'POST') return apiWebhookMP(request, env, ctx);
       if (partes[1] === 'flow' && m === 'POST') return apiWebhookFlow(request, env, ctx);
+      if (partes[1] === 'paypal' && m === 'POST') return apiWebhookPayPal(request, env, ctx);
       break;
     case 'retorno':
       if (partes[1] === 'mp' && m === 'GET') return apiRetornoMP(request, env, ctx);
       if (partes[1] === 'flow' && (m === 'POST' || m === 'GET')) return apiRetornoFlow(request, env, ctx);
+      if (partes[1] === 'paypal' && m === 'GET') return apiRetornoPayPal(request, env, ctx);
       break;
     case 'admin':
       return rutaAdmin(request, env, ctx, partes.slice(1));

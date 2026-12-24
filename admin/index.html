@@ -150,6 +150,17 @@
                     </form>
                     <p class="adm-msg" id="adm-msg-precios" role="status"></p>
                 </section>
+                <section class="pk-panel adm-ajustes" aria-labelledby="pp-titulo">
+                    <h2 id="pp-titulo" style="font-size:1.2rem;margin-bottom:6px">PayPal: valor del dólar</h2>
+                    <p style="font-size:.9rem;margin:0 0 12px">PayPal no cobra en pesos chilenos, así que el precio se convierte a dólares con este valor. Actualízalo cuando cambie el dólar.</p>
+                    <div class="adm-aj-fila">
+                        <label for="pp-dolar">1 dólar equivale a ($)</label>
+                        <input type="number" id="pp-dolar" class="adm-input" min="500" max="3000" step="1" inputmode="numeric" style="width:110px">
+                        <button type="button" class="btn btn-sm" id="pp-guardar">Guardar</button>
+                        <span id="pp-ejemplo" style="font-size:.9rem"></span>
+                    </div>
+                    <p class="adm-msg" id="adm-msg-pp" role="status"></p>
+                </section>
                 <p>Cambia el título, la descripción, el precio o desactiva un pack. Los cambios aplican de inmediato en el carrito y en los precios de la tienda. Un pack solo se puede comprar cuando tiene su PDF subido.</p>
                 <p class="adm-msg" id="adm-msg-packs" role="status"></p>
                 <div class="adm-tabla-wrap">

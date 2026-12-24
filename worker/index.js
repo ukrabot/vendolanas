@@ -373,6 +373,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-alfombras-a-crochet.pdf',
     pagina: '/packs/pack-alfombras-a-crochet.html',
   },
+  {
+    slug: 'pack-adornos-navidenos-a-crochet',
+    titulo: 'Pack digital: Adornos navideños a crochet',
+    descripcion: '7 adornos navideños a crochet (estrella para la punta, tres copos, esferas en cinco tamaños, Viejito Pascuero, reno, pesebre y pino de mesa), más guirnalda, calendario y etiquetas, con hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-adornos-navidenos-a-crochet.pdf',
+    pagina: '/packs/pack-adornos-navidenos-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

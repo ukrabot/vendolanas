@@ -602,6 +602,7 @@ h1, h2, h3, h4 { font-family: var(--fuente-titulo); color: var(--rosa-oscuro); l
 .pk-metodo span { font-size: .85rem; color: var(--texto-medio); }
 .pk-acepto { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; font-size: .88rem !important; }
 .pk-acepto input { margin-top: 4px; accent-color: var(--rosa-btn); }
+.pk-form input[aria-invalid="true"] { border-color: #a12b2b; }
 .pk-error { background: #fdecec; color: #8a1f1f; border-radius: 10px; padding: 10px 14px; font-size: .9rem; margin-top: 14px; }
 .pk-seguro { font-size: .82rem; color: var(--texto-medio); text-align: center; margin: 12px 0 0; }
 /* descarga */

@@ -188,10 +188,13 @@
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       errorBox.hidden = true;
+      form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
       var datos = new FormData(form);
       var email = String(datos.get('email') || '').trim();
+      if (String(datos.get('nombre') || '').trim().length < 2) return mostrarError('Escribe tu nombre.', 'nombre');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mostrarError('Escribe tu correo electrónico completo.', 'email');
       if (email.toLowerCase() !== String(datos.get('email2') || '').trim().toLowerCase()) {
-        return mostrarError('Los correos no coinciden. Revísalos: ahí te enviamos tu enlace.');
+        return mostrarError('Los correos no coinciden. Revísalos: ahí te enviamos tu enlace.', 'email2');
       }
       if (!datos.get('metodo')) return mostrarError('Elige un medio de pago.');
       if (!datos.get('acepto')) return mostrarError('Debes aceptar las condiciones de compra digital.');
@@ -214,7 +217,20 @@
         });
     });
 
-    function mostrarError(m) { errorBox.textContent = m; errorBox.hidden = false; }
+    // Si falta un dato, el aviso se pone debajo de ese campo y la página va hasta él; si no, queda sobre el botón.
+    function mostrarError(m, nombreCampo) {
+      var campo = nombreCampo && form.elements[nombreCampo];
+      errorBox.textContent = m;
+      errorBox.hidden = false;
+      if (campo) {
+        campo.after(errorBox);
+        campo.setAttribute('aria-invalid', 'true');
+        campo.focus({ preventScroll: true });
+        campo.scrollIntoView({ block: 'center' });
+      } else {
+        boton.before(errorBox);
+      }
+    }
     pintar();
   }
 

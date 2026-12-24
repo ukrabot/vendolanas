@@ -384,6 +384,14 @@ const PACKS_INICIALES = [
     archivo: 'pack-adornos-navidenos-a-crochet.pdf',
     pagina: '/packs/pack-adornos-navidenos-a-crochet.html',
   },
+  {
+    slug: 'pack-ropa-para-perro-a-crochet',
+    titulo: 'Pack digital: Ropa para perro a crochet',
+    descripcion: '7 proyectos para perro a crochet: suéter clásico, a rayas con mangas, abrigo abierto y chaleco canalé en 6 tallas, más cuello para orejas, bandana de collar y manta, con medidas, seguridad, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-ropa-para-perro-a-crochet.pdf',
+    pagina: '/packs/pack-ropa-para-perro-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

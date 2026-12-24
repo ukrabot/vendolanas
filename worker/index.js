@@ -392,6 +392,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-ropa-para-perro-a-crochet.pdf',
     pagina: '/packs/pack-ropa-para-perro-a-crochet.html',
   },
+  {
+    slug: 'pack-boinas-a-crochet',
+    titulo: 'Pack digital: Boinas a crochet',
+    descripcion: '7 boinas a crochet de 1 año a adulto L (clásica, francesa, calada de verano, rayos en relieve, gaucha, con visera y con piñas), con los puntos de cada vuelta, cómo darles forma, lana y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-boinas-a-crochet.pdf',
+    pagina: '/packs/pack-boinas-a-crochet.html',
+  },
+  {
+    slug: 'pack-puntillas-y-orillas-a-crochet',
+    titulo: 'Pack digital: Puntillas y orillas a crochet',
+    descripcion: '16 puntillas, orillas y cenefas a crochet con diagrama, de una sola vuelta hasta 13 cm de ancho, con la base sobre la tela, las esquinas, la cuenta de puntos, 6 proyectos, hilo y costo por metro. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-puntillas-y-orillas-a-crochet.pdf',
+    pagina: '/packs/pack-puntillas-y-orillas-a-crochet.html',
+  },
+  {
+    slug: 'pack-corazones-a-crochet',
+    titulo: 'Pack digital: Corazones a crochet',
+    descripcion: '8 proyectos de corazones a crochet (planos, de la medida que quieras, con relleno en 4 tamaños, cuadro para mantas, guirnalda, cojín, bolsita y separador de libros), con puntos contados, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-corazones-a-crochet.pdf',
+    pagina: '/packs/pack-corazones-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

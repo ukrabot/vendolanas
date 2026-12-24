@@ -47,7 +47,10 @@
     'pack-mandalas-a-crochet': { slug: 'pack-mandalas-a-crochet', titulo: 'Pack digital: Mandalas a crochet', precio: 3990, pagina: '/packs/pack-mandalas-a-crochet.html' },
     'pack-alfombras-a-crochet': { slug: 'pack-alfombras-a-crochet', titulo: 'Pack digital: Alfombras a crochet', precio: 3990, pagina: '/packs/pack-alfombras-a-crochet.html' },
     'pack-adornos-navidenos-a-crochet': { slug: 'pack-adornos-navidenos-a-crochet', titulo: 'Pack digital: Adornos navideños a crochet', precio: 3990, pagina: '/packs/pack-adornos-navidenos-a-crochet.html' },
-    'pack-ropa-para-perro-a-crochet': { slug: 'pack-ropa-para-perro-a-crochet', titulo: 'Pack digital: Ropa para perro a crochet', precio: 3990, pagina: '/packs/pack-ropa-para-perro-a-crochet.html' }
+    'pack-ropa-para-perro-a-crochet': { slug: 'pack-ropa-para-perro-a-crochet', titulo: 'Pack digital: Ropa para perro a crochet', precio: 3990, pagina: '/packs/pack-ropa-para-perro-a-crochet.html' },
+    'pack-boinas-a-crochet': { slug: 'pack-boinas-a-crochet', titulo: 'Pack digital: Boinas a crochet', precio: 3990, pagina: '/packs/pack-boinas-a-crochet.html' },
+    'pack-puntillas-y-orillas-a-crochet': { slug: 'pack-puntillas-y-orillas-a-crochet', titulo: 'Pack digital: Puntillas y orillas a crochet', precio: 3990, pagina: '/packs/pack-puntillas-y-orillas-a-crochet.html' },
+    'pack-corazones-a-crochet': { slug: 'pack-corazones-a-crochet', titulo: 'Pack digital: Corazones a crochet', precio: 3990, pagina: '/packs/pack-corazones-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

@@ -309,10 +309,53 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-ropa-para-perro-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-boinas-a-crochet.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-boinas-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-puntillas-y-orillas-a-crochet.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-puntillas-y-orillas-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-corazones-a-crochet.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-corazones-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/og/blog.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/como-tejer-una-boina-a-crochet.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-boina-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/partes-de-una-boina-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/puntillas-a-crochet-orillas-y-cenefas.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntillas-a-crochet-orillas-y-cenefas.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/orilla-de-picot-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/orilla-de-arquitos-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/orilla-de-conchitas-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/orilla-de-ondas-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/cenefa-de-abanicos-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/como-tejer-un-corazon-a-crochet.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-corazon-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/patron-corazon-a-crochet-por-filas.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/amigurumi-para-principiantes.html</loc>
@@ -346,7 +389,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-gorro-a-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-gorro-a-crochet.webp</image:loc></image:image>
   </url>
@@ -358,7 +401,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-una-manta-a-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-manta-a-crochet.webp</image:loc></image:image>
   </url>
@@ -1876,7 +1919,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-llavero-a-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-llavero-a-crochet.webp</image:loc></image:image>
   </url>
@@ -1930,7 +1973,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-camino-de-mesa-a-crochet.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-camino-de-mesa-a-crochet.webp</image:loc></image:image>
   </url>
@@ -1954,7 +1997,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-tapete-a-crochet.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-tapete-a-crochet.webp</image:loc></image:image>
   </url>
@@ -2002,7 +2045,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-una-funda-de-cojin-a-crochet.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-funda-de-cojin-a-crochet.webp</image:loc></image:image>
   </url>

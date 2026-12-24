@@ -29,9 +29,7 @@ Para probar Flow en sandbox cambia `FLOW_API_URL` a `https://sandbox.flow.cl/api
 1. Con una cuenta **Business**, entra a https://developer.paypal.com/dashboard/ → **Apps & Credentials** → **Live** → **Create App**.
 2. Copia el *Client ID* y el *Secret* a los secrets de la tabla. PayPal aparece en el carrito cuando están los dos.
 3. PayPal no acepta pesos chilenos: se cobra en dólares con el valor que se define en `/admin/` → Packs → **PayPal: valor del dólar**.
-4. Para que PayPal ofrezca pagar con tarjeta sin cuenta: Configuración de la cuenta → **Pagos en el sitio web** →
-   *Preferencias del sitio web* → **Actualizar** → *Cuenta PayPal opcional* → **Activado**.
-5. (Opcional) En la misma app, **Add Webhook** con `https://vendolanas.cl/api/webhooks/paypal` y los eventos
+4. (Opcional) En la misma app, **Add Webhook** con `https://vendolanas.cl/api/webhooks/paypal` y los eventos
    *Checkout order approved* y *Payment capture completed*. Sirve si el cliente cierra la ventana antes de volver a la tienda.
 
 Para probar en sandbox cambia `PAYPAL_API_URL` a `https://api-m.sandbox.paypal.com` y usa las credenciales de la pestaña *Sandbox*.

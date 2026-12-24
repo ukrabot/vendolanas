@@ -73,6 +73,7 @@
     document.querySelectorAll('[data-carrito-cantidad]').forEach(function (el) { el.textContent = n; });
   }
 
+  var precios = null;
   function cargarCatalogo() {
     if (catalogo) return Promise.resolve(catalogo);
     return fetch('/api/packs', { headers: { Accept: 'application/json' } })
@@ -80,19 +81,41 @@
       .then(function (d) {
         catalogo = {};
         d.packs.forEach(function (p) { catalogo[p.slug] = p; });
+        precios = d.precios || null;
         return catalogo;
       })
       .catch(function () { catalogo = Object.assign({}, RESPALDO); return catalogo; });
   }
 
+  // Mantiene el precio de los datos estructurados igual al que se muestra en la página del pack.
+  function preciosParaBuscadores(lista) {
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      if (s.textContent.indexOf('"Offer"') === -1) return;
+      try {
+        var d = JSON.parse(s.textContent), cambio = false;
+        (d['@graph'] || [d]).forEach(function (x) {
+          var o = x && x.offers, m = o && /\/packs\/([a-z0-9-]+)\.html$/.exec(o.url || '');
+          if (m && lista[m[1]] && o.price !== lista[m[1]]) { o.price = lista[m[1]]; cambio = true; }
+        });
+        if (cambio) s.textContent = JSON.stringify(d);
+      } catch (e) { /* se deja el dato original */ }
+    });
+  }
+
   function actualizarPrecios() {
     var els = document.querySelectorAll('[data-precio-pack]');
-    if (!els.length) return;
+    var desde = document.querySelectorAll('[data-precio-desde]');
+    if (!els.length && !desde.length) return;
     cargarCatalogo().then(function (cat) {
+      var lista = precios;
+      if (!lista) { lista = {}; Object.keys(cat).forEach(function (s) { lista[s] = cat[s].precio; }); }
       els.forEach(function (el) {
-        var p = cat[el.getAttribute('data-precio-pack')];
-        if (p) el.textContent = clp(p.precio);
+        var n = lista[el.getAttribute('data-precio-pack')];
+        if (n) el.textContent = clp(n);
       });
+      var valores = Object.keys(lista).map(function (s) { return lista[s]; });
+      if (valores.length) desde.forEach(function (el) { el.textContent = clp(Math.min.apply(null, valores)); });
+      preciosParaBuscadores(lista);
     });
   }
 

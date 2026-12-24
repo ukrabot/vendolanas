@@ -178,6 +178,29 @@
     }).catch(function (e) { msg($('#adm-msg-packs'), e.message, 'err'); });
   }
 
+  $('#pt-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('#adm-msg-precios'), b = $('#pt-aplicar');
+    var precio = Number($('#pt-precio').value);
+    var n = document.querySelectorAll('#adm-packs tr[data-slug]').length;
+    if (!(precio >= 500 && precio <= 500000) || Math.round(precio) !== precio) { msg(m, 'Escribe un precio entre $500 y $500.000, sin puntos ni decimales.', 'err'); return; }
+    if (!n) { msg(m, 'Espera a que carguen los packs e inténtalo de nuevo.', 'err'); return; }
+    if (!window.confirm('Los ' + n + ' packs van a quedar en ' + clp(precio) + ', también los que hoy tienen otro precio. ¿Aplicar?')) return;
+    b.disabled = true;
+    api('precio-packs', { method: 'PUT', body: JSON.stringify({ precio: precio }) })
+      .then(function (d) {
+        // Solo se actualizan los precios, para no perder textos que estén a medio editar en la tabla.
+        d.packs.forEach(function (p) {
+          var i = document.querySelector('#adm-packs tr[data-slug="' + p.slug + '"] [name=precio]');
+          if (i) i.value = p.precio;
+        });
+        msg(m, 'Listo. ' + d.packs.length + ' packs quedaron en ' + clp(precio) + '.', 'ok');
+        $('#pt-precio').value = '';
+      })
+      .catch(function (err) { msg(m, err.message, 'err'); })
+      .finally(function () { b.disabled = false; });
+  });
+
   $('#adm-packs').addEventListener('click', function (e) {
     var sub = e.target.closest('[data-subir]');
     if (sub) {

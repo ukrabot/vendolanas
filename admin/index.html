@@ -140,6 +140,16 @@
                     </div>
                     <p class="adm-msg" id="adm-msg-ajustes" role="status"></p>
                 </section>
+                <section class="pk-panel adm-ajustes" aria-labelledby="pt-titulo">
+                    <h2 id="pt-titulo" style="font-size:1.2rem;margin-bottom:6px">Cambiar el precio de todos los packs</h2>
+                    <p style="font-size:.9rem;margin:0 0 12px">Escribe un precio y se aplica a todos los packs de una vez. Después puedes cambiar uno en particular en la tabla.</p>
+                    <form class="adm-aj-fila" id="pt-form" novalidate>
+                        <label for="pt-precio">Precio para todos ($)</label>
+                        <input type="number" id="pt-precio" class="adm-input" min="500" max="500000" step="10" inputmode="numeric" placeholder="3990" style="width:130px">
+                        <button type="submit" class="btn btn-sm" id="pt-aplicar">Aplicar a todos</button>
+                    </form>
+                    <p class="adm-msg" id="adm-msg-precios" role="status"></p>
+                </section>
                 <p>Cambia el título, la descripción, el precio o desactiva un pack. Los cambios aplican de inmediato en el carrito y en los precios de la tienda. Un pack solo se puede comprar cuando tiene su PDF subido.</p>
                 <p class="adm-msg" id="adm-msg-packs" role="status"></p>
                 <div class="adm-tabla-wrap">

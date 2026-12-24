@@ -754,8 +754,12 @@ async function apiAdminGuardarAjustes(request, env) {
 }
 
 async function apiPacks(env) {
-  const { results } = await env.DB.prepare('SELECT slug, titulo, descripcion, precio, pagina FROM packs WHERE activo = 1 AND archivo_bytes > 0 ORDER BY titulo').all();
-  return json({ packs: results });
+  const [venta, activos] = await Promise.all([
+    env.DB.prepare('SELECT slug, titulo, descripcion, precio, pagina FROM packs WHERE activo = 1 AND archivo_bytes > 0 ORDER BY titulo').all(),
+    env.DB.prepare('SELECT slug, precio FROM packs WHERE activo = 1').all(),
+  ]);
+  // `packs` son los que se pueden comprar; `precios` incluye también los que aún no tienen PDF, para mostrar su precio al día.
+  return json({ packs: venta.results, precios: Object.fromEntries(activos.results.map((p) => [p.slug, p.precio])) });
 }
 
 async function apiCheckout(request, env) {
@@ -1062,13 +1066,28 @@ async function apiAdminPacks(env) {
   return json({ packs: results.map((p) => ({ ...p, activo: !!p.activo, vendidos: cuenta[p.slug] || 0 })) });
 }
 
+function precioValido(valor) {
+  const precio = Math.round(Number(valor));
+  return Number.isFinite(precio) && precio >= 500 && precio <= 500000 ? precio : null;
+}
+
+// Deja todos los packs con el mismo precio. Los pedidos ya creados conservan el suyo.
+async function apiAdminPrecioTodos(request, env) {
+  const b = await leerJSON(request);
+  if (!b) return error('Solicitud inválida.');
+  const precio = precioValido(b.precio);
+  if (precio === null) return error('El precio debe estar entre $500 y $500.000.');
+  await env.DB.prepare('UPDATE packs SET precio = ?, actualizado = ?').bind(precio, ahoraISO()).run();
+  return apiAdminPacks(env);
+}
+
 async function apiAdminGuardarPack(request, env, slug) {
   const b = await leerJSON(request);
   if (!b) return error('Solicitud inválida.');
   const pack = await env.DB.prepare('SELECT * FROM packs WHERE slug = ?').bind(slug).first();
   if (!pack) return error('Pack no encontrado.', 404);
-  const precio = Math.round(Number(b.precio));
-  if (!Number.isFinite(precio) || precio < 500 || precio > 500000) return error('El precio debe estar entre $500 y $500.000.');
+  const precio = precioValido(b.precio);
+  if (precio === null) return error('El precio debe estar entre $500 y $500.000.');
   const titulo = String(b.titulo || pack.titulo).trim().slice(0, 100);
   const descripcion = String(b.descripcion ?? pack.descripcion ?? '').trim().slice(0, 400);
   await env.DB.prepare('UPDATE packs SET titulo = ?, descripcion = ?, precio = ?, activo = ?, actualizado = ? WHERE slug = ?')
@@ -1114,6 +1133,7 @@ async function rutaAdmin(request, env, ctx, partes) {
   if (partes[0] === 'resumen' && m === 'GET') return apiAdminResumen(request, env);
   if (partes[0] === 'pedidos' && partes[1] && partes[2] && m === 'POST') return apiAdminAccion(request, env, partes[1], partes[2], ctx);
   if (partes[0] === 'packs' && !partes[1] && m === 'GET') return apiAdminPacks(env);
+  if (partes[0] === 'precio-packs' && !partes[1] && m === 'PUT') return apiAdminPrecioTodos(request, env);
   if (partes[0] === 'packs' && partes[1] && partes[2] === 'archivo' && m === 'PUT') return apiAdminSubirArchivo(request, env, partes[1]);
   if (partes[0] === 'packs' && partes[1] && partes[2] === 'archivo' && m === 'GET') return apiAdminVerArchivo(env, partes[1]);
   if (partes[0] === 'packs' && partes[1] && !partes[2] && m === 'PUT') return apiAdminGuardarPack(request, env, partes[1]);

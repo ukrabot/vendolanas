@@ -416,6 +416,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-corazones-a-crochet.pdf',
     pagina: '/packs/pack-corazones-a-crochet.html',
   },
+  {
+    slug: 'pack-colets-a-crochet',
+    titulo: 'Pack digital: Colets a crochet',
+    descripcion: '8 colets a crochet (con vuelo y XL, de una vuelta, tubo, flor, abanicos, con cintas largas, cerezas y de rizos), con los puntos para cada elástico, bordes, apliques, hilo, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-colets-a-crochet.pdf',
+    pagina: '/packs/pack-colets-a-crochet.html',
+  },
+  {
+    slug: 'pack-individuales-a-crochet',
+    titulo: 'Pack digital: Individuales a crochet',
+    descripcion: '8 individuales a crochet (rectangular, redondo, ovalado, rayas caladas, grueso, girasol, corona navideña y de cuadros), con medidas según tu mesa, posavasos, servilletero y panera a juego, hilo para 4 y 6, y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-individuales-a-crochet.pdf',
+    pagina: '/packs/pack-individuales-a-crochet.html',
+  },
+  {
+    slug: 'pack-munecas-a-crochet',
+    titulo: 'Pack digital: Muñecas a crochet',
+    descripcion: 'Una muñeca base a crochet de 20 cm y 6 personajes (clásica, huasa, bailarina, de rizos con jardinera, dormilona con tuto y mini), con 4 peinados, ropa que se saca, seguridad por edad, hilo y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-munecas-a-crochet.pdf',
+    pagina: '/packs/pack-munecas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

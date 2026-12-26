@@ -345,14 +345,59 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-munecas-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-ramos-de-flores-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-ramos-de-flores-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-estuches-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-estuches-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-mariposas-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-mariposas-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/og/blog.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/blog/como-tejer-un-ramo-de-flores-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-ramo-de-flores-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/tulipan-a-crochet-paso-a-paso.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/tallo-con-alambre-para-flores-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-envolver-un-ramo-de-flores-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/como-tejer-un-estuche-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-estuche-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/medidas-de-un-estuche-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/empezar-un-estuche-a-crochet-en-redondo.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-coser-un-cierre-en-un-estuche-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/como-tejer-una-mariposa-a-crochet.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-mariposa-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/mariposa-a-crochet-facil-grafico.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/mariposa-a-crochet-paso-a-paso-grafico.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/patron-de-alas-de-mariposa-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-colet-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-colet-a-crochet.webp</image:loc></image:image>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-empezar-un-colet-a-crochet.webp</image:loc></image:image>
@@ -397,7 +442,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-corazon-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-corazon-a-crochet.webp</image:loc></image:image>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/patron-corazon-a-crochet-por-filas.webp</image:loc></image:image>
@@ -458,7 +503,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-bolso-a-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-bolso-a-crochet.webp</image:loc></image:image>
   </url>
@@ -1376,7 +1421,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-flores-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-flores-a-crochet.webp</image:loc>
@@ -2066,7 +2111,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-monedero-a-crochet.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-monedero-a-crochet.webp</image:loc></image:image>
   </url>

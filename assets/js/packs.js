@@ -53,7 +53,10 @@
     'pack-corazones-a-crochet': { slug: 'pack-corazones-a-crochet', titulo: 'Pack digital: Corazones a crochet', precio: 3990, pagina: '/packs/pack-corazones-a-crochet.html' },
     'pack-colets-a-crochet': { slug: 'pack-colets-a-crochet', titulo: 'Pack digital: Colets a crochet', precio: 3990, pagina: '/packs/pack-colets-a-crochet.html' },
     'pack-individuales-a-crochet': { slug: 'pack-individuales-a-crochet', titulo: 'Pack digital: Individuales a crochet', precio: 3990, pagina: '/packs/pack-individuales-a-crochet.html' },
-    'pack-munecas-a-crochet': { slug: 'pack-munecas-a-crochet', titulo: 'Pack digital: Muñecas a crochet', precio: 3990, pagina: '/packs/pack-munecas-a-crochet.html' }
+    'pack-munecas-a-crochet': { slug: 'pack-munecas-a-crochet', titulo: 'Pack digital: Muñecas a crochet', precio: 3990, pagina: '/packs/pack-munecas-a-crochet.html' },
+    'pack-ramos-de-flores-a-crochet': { slug: 'pack-ramos-de-flores-a-crochet', titulo: 'Pack digital: Ramos de flores a crochet', precio: 3990, pagina: '/packs/pack-ramos-de-flores-a-crochet.html' },
+    'pack-estuches-a-crochet': { slug: 'pack-estuches-a-crochet', titulo: 'Pack digital: Estuches a crochet', precio: 3990, pagina: '/packs/pack-estuches-a-crochet.html' },
+    'pack-mariposas-a-crochet': { slug: 'pack-mariposas-a-crochet', titulo: 'Pack digital: Mariposas a crochet', precio: 3990, pagina: '/packs/pack-mariposas-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

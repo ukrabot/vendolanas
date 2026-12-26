@@ -440,6 +440,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-munecas-a-crochet.pdf',
     pagina: '/packs/pack-munecas-a-crochet.html',
   },
+  {
+    slug: 'pack-ramos-de-flores-a-crochet',
+    titulo: 'Pack digital: Ramos de flores a crochet',
+    descripcion: '6 ramos de flores a crochet (un tulipán, cinco, la docena, amarillo, de campo y de novia), con tulipán, rosa, girasol, margarita y cala de tallo, 3 rellenos, cómo armar y envolver, hilo, alambre y costo. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-ramos-de-flores-a-crochet.pdf',
+    pagina: '/packs/pack-ramos-de-flores-a-crochet.html',
+  },
+  {
+    slug: 'pack-estuches-a-crochet',
+    titulo: 'Pack digital: Estuches a crochet',
+    descripcion: '8 estuches a crochet (con cierre en 3 tamaños, cilíndrico, para lentes, enrollable para ganchillos, con botón, con fuelle, de cuadritos y de gato), con cómo coser el cierre y el forro, medidas, hilo, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-estuches-a-crochet.pdf',
+    pagina: '/packs/pack-estuches-a-crochet.html',
+  },
+  {
+    slug: 'pack-mariposas-a-crochet',
+    titulo: 'Pack digital: Mariposas a crochet',
+    descripcion: '8 proyectos de mariposas a crochet (doblada en 3 tamaños, mini, monarca, gigante, con relleno, cuadro con gráfico, punto mariposa y móvil), con colores de mariposas reales, usos, hilo, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-mariposas-a-crochet.pdf',
+    pagina: '/packs/pack-mariposas-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

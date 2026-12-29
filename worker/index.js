@@ -464,6 +464,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-mariposas-a-crochet.pdf',
     pagina: '/packs/pack-mariposas-a-crochet.html',
   },
+  {
+    slug: 'pack-poleras-a-crochet',
+    titulo: 'Pack digital: Poleras a crochet',
+    descripcion: '8 poleras a crochet (básica, canesú redondo sin costuras, abanicos, cuadros granny, rayas, V con volantes, niños de 2 a 10 años y hombre), con tablas de la S a la XXL, cuello, mangas, cambios de largo, hilo, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-poleras-a-crochet.pdf',
+    pagina: '/packs/pack-poleras-a-crochet.html',
+  },
+  {
+    slug: 'pack-puntos-a-palillo',
+    titulo: 'Pack digital: Puntos a palillo',
+    descripcion: '25 puntos a palillo con dibujo, gráfico e instrucciones por hilera (básicos, texturas, trenzas y calados), 4 proyectos (bufanda, cuello, gorro y manta muestrario), tabla de puntos a montar, lana, costo y errores. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-puntos-a-palillo.pdf',
+    pagina: '/packs/pack-puntos-a-palillo.html',
+  },
+  {
+    slug: 'pack-macrame-para-principiantes',
+    titulo: 'Pack digital: Macramé para principiantes',
+    descripcion: '6 nudos de macramé dibujados paso a paso y 8 proyectos (pulsera, llavero, pluma, tapiz, macetero, bolsa de malla, luna y guirnalda), con cuántos cordones cortar y de qué largo, costo, tiempo, flecos y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-macrame-para-principiantes.pdf',
+    pagina: '/packs/pack-macrame-para-principiantes.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

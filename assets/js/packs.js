@@ -56,7 +56,10 @@
     'pack-munecas-a-crochet': { slug: 'pack-munecas-a-crochet', titulo: 'Pack digital: Muñecas a crochet', precio: 3990, pagina: '/packs/pack-munecas-a-crochet.html' },
     'pack-ramos-de-flores-a-crochet': { slug: 'pack-ramos-de-flores-a-crochet', titulo: 'Pack digital: Ramos de flores a crochet', precio: 3990, pagina: '/packs/pack-ramos-de-flores-a-crochet.html' },
     'pack-estuches-a-crochet': { slug: 'pack-estuches-a-crochet', titulo: 'Pack digital: Estuches a crochet', precio: 3990, pagina: '/packs/pack-estuches-a-crochet.html' },
-    'pack-mariposas-a-crochet': { slug: 'pack-mariposas-a-crochet', titulo: 'Pack digital: Mariposas a crochet', precio: 3990, pagina: '/packs/pack-mariposas-a-crochet.html' }
+    'pack-mariposas-a-crochet': { slug: 'pack-mariposas-a-crochet', titulo: 'Pack digital: Mariposas a crochet', precio: 3990, pagina: '/packs/pack-mariposas-a-crochet.html' },
+    'pack-poleras-a-crochet': { slug: 'pack-poleras-a-crochet', titulo: 'Pack digital: Poleras a crochet', precio: 3990, pagina: '/packs/pack-poleras-a-crochet.html' },
+    'pack-puntos-a-palillo': { slug: 'pack-puntos-a-palillo', titulo: 'Pack digital: Puntos a palillo', precio: 3990, pagina: '/packs/pack-puntos-a-palillo.html' },
+    'pack-macrame-para-principiantes': { slug: 'pack-macrame-para-principiantes', titulo: 'Pack digital: Macramé para principiantes', precio: 3990, pagina: '/packs/pack-macrame-para-principiantes.html' }
   };
   var IMAGEN = {};
   var memoria = [];

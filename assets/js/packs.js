@@ -59,7 +59,10 @@
     'pack-mariposas-a-crochet': { slug: 'pack-mariposas-a-crochet', titulo: 'Pack digital: Mariposas a crochet', precio: 3990, pagina: '/packs/pack-mariposas-a-crochet.html' },
     'pack-poleras-a-crochet': { slug: 'pack-poleras-a-crochet', titulo: 'Pack digital: Poleras a crochet', precio: 3990, pagina: '/packs/pack-poleras-a-crochet.html' },
     'pack-puntos-a-palillo': { slug: 'pack-puntos-a-palillo', titulo: 'Pack digital: Puntos a palillo', precio: 3990, pagina: '/packs/pack-puntos-a-palillo.html' },
-    'pack-macrame-para-principiantes': { slug: 'pack-macrame-para-principiantes', titulo: 'Pack digital: Macramé para principiantes', precio: 3990, pagina: '/packs/pack-macrame-para-principiantes.html' }
+    'pack-macrame-para-principiantes': { slug: 'pack-macrame-para-principiantes', titulo: 'Pack digital: Macramé para principiantes', precio: 3990, pagina: '/packs/pack-macrame-para-principiantes.html' },
+    'pack-chalecos-a-palillo': { slug: 'pack-chalecos-a-palillo', titulo: 'Pack digital: Chalecos a palillo', precio: 3990, pagina: '/packs/pack-chalecos-a-palillo.html' },
+    'pack-telar-para-principiantes': { slug: 'pack-telar-para-principiantes', titulo: 'Pack digital: Telar para principiantes', precio: 3990, pagina: '/packs/pack-telar-para-principiantes.html' },
+    'pack-puntos-calados-a-crochet': { slug: 'pack-puntos-calados-a-crochet', titulo: 'Pack digital: Puntos calados a crochet', precio: 3990, pagina: '/packs/pack-puntos-calados-a-crochet.html' }
   };
   var IMAGEN = {};
   var memoria = [];

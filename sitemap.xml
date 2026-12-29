@@ -381,10 +381,65 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-macrame-para-principiantes.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-chalecos-a-palillo.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-chalecos-a-palillo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-telar-para-principiantes.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-telar-para-principiantes.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-puntos-calados-a-crochet.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-puntos-calados-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/og/blog.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/chaleco-a-palillo-para-mujer.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/chaleco-a-palillo-para-mujer.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/medidas-chaleco-a-palillo-talla-m.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/sisa-chaleco-a-palillo-paso-a-paso.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/escotes-chaleco-a-palillo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/telar-para-principiantes.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/telar-para-principiantes.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/tipos-de-telar-carton-circular-maria.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-en-telar-de-carton.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/dibujos-para-telar-soumak-flecos.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-usar-el-telar-circular.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/puntos-calados-a-crochet.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntos-calados-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/malla-simple-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-red-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-v-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-v-doble-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-abanico-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/abanico-calado-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-conchas-a-crochet-en-columnas.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/conchas-y-v-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-pina-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-ladrillos-calado-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-zigzag-calado-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/abanicos-que-crecen-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-una-polera-a-crochet.html</loc>
@@ -517,7 +572,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/puntos-basicos-de-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntos-basicos-de-crochet.webp</image:loc></image:image>
   </url>
@@ -1459,7 +1514,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-chaleco-a-crochet.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-chaleco-a-crochet.webp</image:loc>
@@ -1468,7 +1523,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/cuanta-lana-necesito-para-tejer.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/cuanta-lana-necesito-para-tejer.webp</image:loc>
@@ -1477,7 +1532,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-flores-a-crochet.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-flores-a-crochet.webp</image:loc>
@@ -1486,7 +1541,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-chal-a-crochet.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-chal-a-crochet.webp</image:loc>

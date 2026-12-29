@@ -488,6 +488,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-macrame-para-principiantes.pdf',
     pagina: '/packs/pack-macrame-para-principiantes.html',
   },
+  {
+    slug: 'pack-chalecos-a-palillo',
+    titulo: 'Pack digital: Chalecos a palillo',
+    descripcion: '9 chalecos a palillo (clásico en V, con trenzas, abierto con botones, sin sisa, calado de verano, largo, de guagua, niños de 2 a 10 años y hombre), con tablas por talla, sisa, escotes, bordes, lana, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-chalecos-a-palillo.pdf',
+    pagina: '/packs/pack-chalecos-a-palillo.html',
+  },
+  {
+    slug: 'pack-telar-para-principiantes',
+    titulo: 'Pack digital: Telar para principiantes',
+    descripcion: '8 proyectos en telar (posavasos, individual, tapiz con flecos, bolsito sin costuras, gorro, cuello, polainas y bufanda), cómo hacer un telar de cartón o con clavos, telar circular y María, dibujos, lana, costo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-telar-para-principiantes.pdf',
+    pagina: '/packs/pack-telar-para-principiantes.html',
+  },
+  {
+    slug: 'pack-puntos-calados-a-crochet',
+    titulo: 'Pack digital: Puntos calados a crochet',
+    descripcion: '20 puntos calados a crochet con dibujo, gráfico y filas escritas (mallas, redes, abanicos, conchas, piña, olas, hojas y filet), cadenas para cada ancho, 3 proyectos (estola, salida de playa y visillo), hilo, costo y errores. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-puntos-calados-a-crochet.pdf',
+    pagina: '/packs/pack-puntos-calados-a-crochet.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

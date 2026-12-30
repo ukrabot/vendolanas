@@ -512,6 +512,30 @@ const PACKS_INICIALES = [
     archivo: 'pack-puntos-calados-a-crochet.pdf',
     pagina: '/packs/pack-puntos-calados-a-crochet.html',
   },
+  {
+    slug: 'pack-manteles-a-crochet',
+    titulo: 'Pack digital: Manteles a crochet',
+    descripcion: '7 manteles a crochet (redondo, ovalado, cuadrado, rectangular de abanicos, de flores en filet, de cuadros y cenefa para tela), con medidas para cada mesa, gráficos, conos, costo, horas, lavado y precio de venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-manteles-a-crochet.pdf',
+    pagina: '/packs/pack-manteles-a-crochet.html',
+  },
+  {
+    slug: 'pack-cuellos-a-palillo',
+    titulo: 'Pack digital: Cuellos a palillo',
+    descripcion: '9 cuellos a palillo a dos agujas (arroz doble, punto inglés, trenzas, infinito, con botones, triangular, calado de hojas, elástico de hombre y de niño), con gráficos, tallas, puntos, lana, costo, tiempo y precio de venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-cuellos-a-palillo.pdf',
+    pagina: '/packs/pack-cuellos-a-palillo.html',
+  },
+  {
+    slug: 'pack-crochet-tunecino',
+    titulo: 'Pack digital: Crochet tunecino',
+    descripcion: '12 puntos de crochet tunecino con muestra y gráfico, y 8 proyectos (posavasos, agarradera, vincha, cuello, bufanda, cojín pata de gallo, manta por tiras y sobre), cómo evitar que se enrolle, medidas, lana, costo, tiempo y venta. PDF de descarga inmediata.',
+    precio: 3990,
+    archivo: 'pack-crochet-tunecino.pdf',
+    pagina: '/packs/pack-crochet-tunecino.html',
+  },
 ];
 
 // ---------------------------------------------------------------------------

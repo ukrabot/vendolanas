@@ -62,7 +62,10 @@
     'pack-macrame-para-principiantes': { slug: 'pack-macrame-para-principiantes', titulo: 'Pack digital: Macramé para principiantes', precio: 3990, pagina: '/packs/pack-macrame-para-principiantes.html' },
     'pack-chalecos-a-palillo': { slug: 'pack-chalecos-a-palillo', titulo: 'Pack digital: Chalecos a palillo', precio: 3990, pagina: '/packs/pack-chalecos-a-palillo.html' },
     'pack-telar-para-principiantes': { slug: 'pack-telar-para-principiantes', titulo: 'Pack digital: Telar para principiantes', precio: 3990, pagina: '/packs/pack-telar-para-principiantes.html' },
-    'pack-puntos-calados-a-crochet': { slug: 'pack-puntos-calados-a-crochet', titulo: 'Pack digital: Puntos calados a crochet', precio: 3990, pagina: '/packs/pack-puntos-calados-a-crochet.html' }
+    'pack-puntos-calados-a-crochet': { slug: 'pack-puntos-calados-a-crochet', titulo: 'Pack digital: Puntos calados a crochet', precio: 3990, pagina: '/packs/pack-puntos-calados-a-crochet.html' },
+    'pack-manteles-a-crochet': { slug: 'pack-manteles-a-crochet', titulo: 'Pack digital: Manteles a crochet', precio: 3990, pagina: '/packs/pack-manteles-a-crochet.html' },
+    'pack-cuellos-a-palillo': { slug: 'pack-cuellos-a-palillo', titulo: 'Pack digital: Cuellos a palillo', precio: 3990, pagina: '/packs/pack-cuellos-a-palillo.html' },
+    'pack-crochet-tunecino': { slug: 'pack-crochet-tunecino', titulo: 'Pack digital: Crochet tunecino', precio: 3990, pagina: '/packs/pack-crochet-tunecino.html' }
   };
   var IMAGEN = {};
   var memoria = [];

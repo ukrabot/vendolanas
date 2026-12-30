@@ -399,10 +399,55 @@
     <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-puntos-calados-a-crochet.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://vendolanas.cl/packs/pack-manteles-a-crochet.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-manteles-a-crochet.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-cuellos-a-palillo.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-cuellos-a-palillo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/packs/pack-crochet-tunecino.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/packs/pack-crochet-tunecino.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://vendolanas.cl/blog/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/og/blog.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/mantel-a-crochet.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/mantel-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/medidas-de-mantel-segun-la-mesa.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/patron-mantel-redondo-a-crochet.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/mantel-cuadrado-a-crochet-grafico.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/cuello-a-palillo.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/cuello-a-palillo.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/punto-arroz-doble-a-palillo-grafico.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-armar-un-cuello-tejido-a-palillo.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/tipos-de-cuello-a-palillo-medidas.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://vendolanas.cl/blog/crochet-tunecino.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/crochet-tunecino.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-se-teje-crochet-tunecino-ida-y-vuelta.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntos-tunecinos-donde-entra-el-ganchillo.webp</image:loc></image:image>
+    <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntos-de-crochet-tunecino-muestras.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/chaleco-a-palillo-para-mujer.html</loc>
@@ -518,7 +563,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-individuales-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-individuales-a-crochet.webp</image:loc></image:image>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/medidas-de-individuales-a-crochet.webp</image:loc></image:image>
@@ -542,7 +587,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/puntillas-a-crochet-orillas-y-cenefas.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/puntillas-a-crochet-orillas-y-cenefas.webp</image:loc></image:image>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/orilla-de-picot-a-crochet.webp</image:loc></image:image>
@@ -578,7 +623,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-una-bufanda-a-crochet.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-bufanda-a-crochet.webp</image:loc></image:image>
   </url>
@@ -602,7 +647,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-una-manta-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-una-manta-a-crochet.webp</image:loc></image:image>
   </url>
@@ -2174,7 +2219,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-camino-de-mesa-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-camino-de-mesa-a-crochet.webp</image:loc></image:image>
   </url>
@@ -2198,7 +2243,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-tapete-a-crochet.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-tapete-a-crochet.webp</image:loc></image:image>
   </url>
@@ -2228,7 +2273,7 @@
   </url>
   <url>
     <loc>https://vendolanas.cl/blog/como-tejer-un-cuello-a-crochet.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://vendolanas.cl/assets/img/blog/como-tejer-un-cuello-a-crochet.webp</image:loc></image:image>
   </url>
